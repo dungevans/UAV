@@ -1,0 +1,93 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    mod/.style={
+        rectangle,
+        draw=black, thick, fill=white,
+        text width=3.1cm, align=center,
+        minimum height=1.05cm, inner sep=5pt
+    },
+    arrCtrl/.style={-{Stealth}, very thick, color=black},
+    arrSens/.style={-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt, color=black},
+    arrComm/.style={-{Stealth}, thick, dash pattern=on 6pt off 4pt, color=black},
+    arrSafe/.style={-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% ================= 3 TANG KIEN TRUC =================
+\begin{pgfonlayer}{background}
+    \draw[thick, dashed, draw=black, fill=white]
+        (0.0, 9.2) rectangle (16.4, 12.1);
+    \node[font=\footnotesize\bfseries, text=black, anchor=west] at (0.25, 11.78)
+        {TẦNG 1: ỨNG DỤNG};
+
+    \draw[thick, dashed, draw=black, fill=white]
+        (0.0, 5.1) rectangle (16.4, 8.0);
+    \node[font=\footnotesize\bfseries, text=black, anchor=west] at (0.25, 7.68)
+        {TẦNG 2: THUẬT TOÁN};
+
+    \draw[thick, dashed, draw=black, fill=white]
+        (0.0, 1.0) rectangle (16.4, 3.9);
+    \node[font=\footnotesize\bfseries, text=black, anchor=west] at (0.25, 3.58)
+        {TẦNG 3: DRIVER};
+\end{pgfonlayer}
+
+% ================= CAC MODULE =================
+% Tang 1
+\node[mod] (t_ctrl) at (2.1, 10.35) {\textbf{Task Điều khiển}\\{\scriptsize Vòng lặp ổn định bay}};
+\node[mod] (t_comm) at (6.1, 10.35) {\textbf{Task Truyền thông}\\{\scriptsize Trao đổi gói lệnh RF}};
+\node[mod] (t_safe) at (10.3, 10.35) {\textbf{Task An toàn}\\{\scriptsize Quản lý trạng thái \& lỗi}};
+\node[mod] (t_log)  at (14.3, 10.35) {\textbf{Task Log \& UI}\\{\scriptsize Ghi log \& hiển thị}};
+
+% Tang 2
+\node[mod] (m_att)  at (2.1, 6.25)  {\textbf{Ước lượng tư thế}\\{\scriptsize Lọc nhiễu \& tính góc}};
+\node[mod] (m_pid)  at (6.1, 6.25)  {\textbf{Bộ điều khiển PID}\\{\scriptsize Cân bằng góc \& tốc độ}};
+\node[mod] (m_mix)  at (10.3, 6.25) {\textbf{Bộ trộn lực}\\{\scriptsize Phân bổ lực động cơ}};
+\node[mod] (m_prot) at (14.3, 6.25) {\textbf{Xử lý gói tin \& Lỗi}\\{\scriptsize Đóng gói, CRC, Failsafe}};
+
+% Tang 3
+\node[mod] (d_imu)  at (2.1, 2.15)  {\textbf{Driver IMU}\\{\scriptsize Cảm biến 10DOF (I2C)}};
+\node[mod] (d_rf)   at (6.1, 2.15)  {\textbf{Driver RF}\\{\scriptsize Thu phát CC1101 (SPI)}};
+\node[mod] (d_pwm)  at (10.3, 2.15) {\textbf{Driver PWM \& Pin}\\{\scriptsize Xuất xung motor \& đo pin}};
+\node[mod] (d_rc)   at (14.3, 2.15) {\textbf{Driver RC \& TFT}\\{\scriptsize Joystick, nút, màn hình}};
+
+% ================= KET NOI GIUA CAC TANG (4 KIEU LINE KHAC NHAU) =================
+% 1. Luong cam bien (gach - cham) -> lech phai x = 3.5 de khong cham tieu de tang
+\draw[arrSens] ($(d_imu.north)+(1.4,0)$) -- ($(m_att.south)+(1.4,0)$);
+\draw[arrSens] ($(m_att.north)+(1.4,0)$) -- ($(t_ctrl.south)+(1.4,0)$);
+\draw[arrSens] (m_att.east) -- (m_pid.west);
+\draw[arrSens] ($(d_pwm.north)+(-0.9,0)$) |- (12.0, 4.45) -| ($(m_prot.south)+(-0.9,0)$);
+
+% 2. Luong dieu khien (net lien dam)
+\draw[arrCtrl] (t_ctrl.east) -- ++(0.35,0) |- (4.2, 8.6) -| ($(m_pid.north)+(-0.4,0)$);
+\draw[arrCtrl] (m_pid.east) -- (m_mix.west);
+\draw[arrCtrl] (m_mix.south) -- (d_pwm.north);
+
+% 3. Luong giao tiep / UI & Log (net dut dai)
+\draw[arrComm] (d_rf.north) -- ++(0,0.6) -| ($(m_prot.south)+(-0.2,0)$);
+\draw[arrComm] ($(m_prot.north)+(-0.5,0)$) |- (8.2, 8.6) -| (t_comm.south);
+\draw[arrComm] ($(d_rc.north)+(0.5,0)$) -- ($(m_prot.south)+(0.5,0)$);
+\draw[arrComm] ($(m_prot.north)+(0.5,0)$) -- ($(t_log.south)+(0.5,0)$);
+
+% 4. Luong giam sat & an toan (net cham day)
+\draw[arrSafe] (t_safe.south) -- ++(0,-0.45) -| ($(m_mix.north)+(0.5,0)$);
+\draw[arrSafe] ($(t_safe.south)+(0.6,0)$) |- (12.4, 8.35) -| ($(m_prot.north)+(-0.05,0)$);
+
+% ================= CHU GIAI KIEU DUONG LINE =================
+\node[rectangle, draw=black, thick, fill=white, inner sep=6pt] at (8.2, -0.15) {
+    \begin{tabular}{@{}cl@{\qquad}cl@{}}
+        \tikz\draw[arrCtrl] (0,0) -- (0.95,0); & \textbf{Luồng điều khiển} (nét liền đậm) &
+        \tikz\draw[arrComm] (0,0) -- (0.95,0); & \textbf{Luồng truyền thông / UI \& Log} (nét đứt) \\
+        \tikz\draw[arrSens] (0,0) -- (0.95,0); & \textbf{Luồng dữ liệu cảm biến} (gạch-chấm) &
+        \tikz\draw[arrSafe] (0,0) -- (0.95,0); & \textbf{Luồng giám sát \& an toàn} (nét chấm)
+    \end{tabular}
+};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    startstop/.style={
+        ellipse, draw=black, very thick, fill=white,
+        minimum width=3.2cm, minimum height=0.95cm, align=center
+    },
+    io/.style={
+        trapezium, trapezium left angle=72, trapezium right angle=108,
+        draw=black, thick, fill=white,
+        minimum width=4.0cm, minimum height=0.95cm, align=center, inner sep=4pt
+    },
+    process/.style={
+        rectangle, draw=black, thick, fill=white,
+        text width=4.8cm, minimum height=0.95cm, align=center, inner sep=5pt
+    },
+    decision/.style={
+        diamond, aspect=2.1, draw=black, thick, fill=white,
+        text width=3.1cm, align=center, inner sep=2pt
+    },
+    arr/.style={-{Stealth}, thick, color=black},
+    arrLoop/.style={-{Stealth}, thick, dashed, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% Cot trai: Kiem tra trang thai & PID xep tang
+\node[startstop] (start) at (0, 11.2) {\textbf{Bắt đầu chu kỳ PID}};
+
+\node[io] (in_data) at (0, 9.6)
+    {\textbf{Nhận Setpoint, Góc, Gyro}\\{\scriptsize Từ RF/FSM và Bộ lọc tư thế}};
+
+\node[decision] (chk_arm) at (0, 7.6)
+    {\textbf{Trạng thái\\ARMED / FLYING?}};
+
+\node[process] (stop_pwm) at (-5.4, 7.6)
+    {\textbf{Reset tích phân $I = 0$}\\{\scriptsize Đặt $\text{PWM}_{1..4} = 0$ (ngắt motor)}};
+
+\node[process] (pid_outer) at (0, 5.2)
+    {\textbf{Vòng ngoài: PID Góc (Roll, Pitch)}\\{\scriptsize $e_{\theta} = \theta_{\text{đặt}} - \theta_{\text{đo}} \to \omega_{\text{đặt}}$}};
+
+\node[process] (pid_inner) at (0, 3.2)
+    {\textbf{Vòng trong: PID Tốc độ góc}\\{\scriptsize $e_{\omega} = \omega_{\text{đặt}} - \omega_{\text{đo}} \to U_R, U_P, U_Y$}};
+
+\node[process] (anti_wind) at (0, 1.3)
+    {\textbf{Giới hạn tích phân (Anti-windup)}\\{\scriptsize Kẹp giá trị $I$ và đầu ra $U$}};
+
+% Cot phai: Bo tron luc & Xuat PWM
+\node[process] (mixer) at (7.4, 7.6)
+    {\textbf{Bộ trộn lực khung X}\\{\scriptsize $M_1 = \text{Ga} - U_P + U_R - U_Y$\\$M_2 = \text{Ga} - U_P - U_R + U_Y$\\$M_3 = \text{Ga} + U_P - U_R - U_Y$\\$M_4 = \text{Ga} + U_P + U_R + U_Y$}};
+
+\node[process] (clamp) at (7.4, 4.9)
+    {\textbf{Giới hạn bão hòa PWM}\\{\scriptsize Kẹp $M_{1..4} \in [\text{PWM}_{\min}, \text{PWM}_{\max}]$}};
+
+\node[io] (out_pwm) at (7.4, 2.9)
+    {\textbf{Xuất 4 kênh PWM}\\{\scriptsize Điều khiển 4 MOSFET AO3400}};
+
+\node[startstop] (end_loop) at (7.4, 1.3) {\textbf{Chờ chu kỳ kế}};
+
+% Ket noi
+\draw[arr] (start) -- (in_data);
+\draw[arr] (in_data) -- (chk_arm);
+
+\draw[arr] (chk_arm.west) -- node[lbl, above]{Sai} (stop_pwm.east);
+\draw[arrLoop] (stop_pwm.south) |- (4.8, 0.25) |- (end_loop.west);
+
+\draw[arr] (chk_arm.south) -- node[lbl, left]{Đúng} (pid_outer.north);
+\draw[arr] (pid_outer) -- (pid_inner);
+\draw[arr] (pid_inner) -- (anti_wind);
+
+\draw[arr] (anti_wind.east) -- ++(1.1,0) |- ($(mixer.north)+(0,0.45)$) -- (mixer.north);
+\draw[arr] (mixer) -- (clamp);
+\draw[arr] (clamp) -- (out_pwm);
+\draw[arr] (out_pwm) -- (end_loop);
+
+\draw[arrLoop] (end_loop.east) -- ++(1.3,0) |- node[lbl, pos=0.25, right, align=left]{Lặp\\$\ge 500\text{ Hz}$} (start.east);
+
+\end{tikzpicture}
+\end{document}

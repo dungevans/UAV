@@ -1,0 +1,69 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    state/.style={
+        rectangle,
+        draw=black, thick, fill=white,
+        text width=3.5cm, align=center,
+        minimum height=1.15cm, inner sep=5pt
+    },
+    stateMain/.style={
+        rectangle,
+        draw=black, very thick, fill=white,
+        text width=3.5cm, align=center,
+        minimum height=1.15cm, inner sep=5pt
+    },
+    stateFault/.style={
+        rectangle,
+        draw=black, very thick, double, double distance=1.5pt, fill=white,
+        text width=3.5cm, align=center,
+        minimum height=1.15cm, inner sep=5pt
+    },
+    arrNorm/.style={-{Stealth}, very thick, color=black},
+    arrReturn/.style={-{Stealth}, thick, dash pattern=on 6pt off 4pt, color=black},
+    arrFault/.style={-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% ================= CAC TRANG THAI =================
+\node[stateMain] (s_boot)   at (6.0, 9.6) {\textbf{1. BOOT / CALIB}\\{\scriptsize Khởi tạo \& hiệu chuẩn}};
+\node[state]     (s_disarm) at (6.0, 7.0) {\textbf{2. DISARMED}\\{\scriptsize Khóa động cơ}};
+\node[state]     (s_arm)    at (2.0, 4.1) {\textbf{3. ARMED}\\{\scriptsize Sẵn sàng cất cánh}};
+\node[stateMain] (s_fly)    at (10.0, 4.1) {\textbf{4. FLYING}\\{\scriptsize Cân bằng \& bay}};
+\node[stateFault](s_fs)     at (2.0, 0.9) {\textbf{6. FAILSAFE}\\{\scriptsize Xử lý mất sóng}};
+\node[state]     (s_rtl)    at (10.0, 0.9) {\textbf{5. RTL / LAND}\\{\scriptsize Tự động hạ cánh}};
+
+% ================= CHUYEN TRANG THAI =================
+% Binh thuong (net lien dam)
+\draw[arrNorm] (s_boot.south) -- node[lbl, right]{Calib xong} (s_disarm.north);
+\draw[arrNorm] ($(s_disarm.west)+(0,-0.05)$) -| node[lbl, pos=0.68, left]{Lệnh ARM} ($(s_arm.north)+(-0.35,0)$);
+\draw[arrNorm] (s_arm.east) -- node[lbl, above]{Tăng ga} (s_fly.west);
+\draw[arrNorm] ($(s_fs.north east)+(0,0.0)$) -- node[lbl, pos=0.52, sloped, below]{Có lại sóng} ($(s_fly.south west)+(0.65,0)$);
+
+% Tro ve an toan (net dut)
+\draw[arrReturn] ($(s_arm.north)+(0.55,0)$) |- node[lbl, pos=0.68, below]{Lệnh DISARM} ($(s_disarm.west)+(0,-0.32)$);
+\draw[arrReturn] (s_rtl.east) -- ++(1.15,0) |- node[lbl, pos=0.18, left]{Chạm đất} (s_disarm.east);
+
+% Su co / Khan cap (net cham day)
+\draw[arrFault] (s_fly.south) -- node[lbl, left, align=right]{Nút RTL /\\Pin yếu} (s_rtl.north);
+\draw[arrFault] ($(s_fly.south west)+(0.0,0)$) -- node[lbl, pos=0.48, sloped, above]{Mất sóng RF} ($(s_fs.north east)+(-0.65,0)$);
+\draw[arrFault] (s_fs.east) -- node[lbl, above]{Mất RF kéo dài} (s_rtl.west);
+\draw[arrFault] (s_fs.west) -- ++(-1.15,0) |- node[lbl, pos=0.18, right]{Ngắt khẩn cấp} ($(s_disarm.west)+(0,0.32)$);
+
+% ================= CHU GIAI KIEU DUONG LINE =================
+\node[rectangle, draw=black, thick, fill=white, inner sep=6pt] at (6.0, -1.0) {
+    \begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+        \tikz\draw[arrNorm] (0,0) -- (0.85,0); & \textbf{Chuyển bình thường} (nét liền) &
+        \tikz\draw[arrReturn] (0,0) -- (0.85,0); & \textbf{Trở về an toàn} (nét đứt) &
+        \tikz\draw[arrFault] (0,0) -- (0.85,0); & \textbf{Sự cố / Khẩn cấp} (nét chấm)
+    \end{tabular}
+};
+
+\end{tikzpicture}
+\end{document}

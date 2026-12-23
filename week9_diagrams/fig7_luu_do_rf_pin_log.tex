@@ -1,0 +1,90 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\setmainfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    startstop/.style={
+        ellipse, draw=black, very thick, fill=white,
+        minimum width=3.2cm, minimum height=0.95cm, align=center
+    },
+    io/.style={
+        trapezium, trapezium left angle=72, trapezium right angle=108,
+        draw=black, thick, fill=white,
+        minimum width=3.9cm, minimum height=0.95cm, align=center, inner sep=4pt
+    },
+    process/.style={
+        rectangle, draw=black, thick, fill=white,
+        text width=4.5cm, minimum height=0.95cm, align=center, inner sep=5pt
+    },
+    decision/.style={
+        diamond, aspect=2.1, draw=black, thick, fill=white,
+        text width=3.0cm, align=center, inner sep=2pt
+    },
+    arr/.style={-{Stealth}, thick, color=black},
+    arrLoop/.style={-{Stealth}, thick, dashed, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% Cot trai: Nhan goi lenh RF & Kiem tra Failsafe
+\node[startstop] (start) at (0, 11.0) {\textbf{Bắt đầu chu kỳ}};
+
+\node[decision] (chk_rf) at (0, 9.0)
+    {\textbf{Có gói RF mới\\từ CC1101?}};
+
+\node[process] (parse_cmd) at (-5.2, 9.0)
+    {\textbf{Kiểm tra CRC}\\{\scriptsize Giải mã TAER, cờ ARM/RTL\\Reset bộ đếm mất sóng}};
+
+\node[decision] (chk_crc) at (-5.2, 6.7)
+    {\textbf{CRC hợp lệ?}};
+
+\node[process] (upd_sp) at (-5.2, 4.4)
+    {\textbf{Cập nhật Setpoint}\\{\scriptsize Lưu lệnh mới \& reset timer RF}};
+
+\node[process] (chk_timeout) at (0, 6.7)
+    {\textbf{Tính thời gian mất RF}\\{\scriptsize Kích cờ Failsafe sang FSM nếu quá ngưỡng}};
+
+% Cot giua/phai: Giam sat Pin, Gui Telemetry & Ghi Log
+\node[io] (read_bat) at (0, 4.4)
+    {\textbf{Đọc ADC Pin LiPo 1S}\\{\scriptsize Lọc trung bình điện áp $V_{\text{bat}}$}};
+
+\node[decision] (chk_bat) at (0, 2.2)
+    {\textbf{$V_{\text{bat}} \le$ ngưỡng\\cảnh báo / hạ cánh?}};
+
+\node[process] (flag_bat) at (5.4, 2.2)
+    {\textbf{Bật cờ Pin yếu / Hạ cánh}\\{\scriptsize Truyền trạng thái sang FSM}};
+
+\node[process] (send_tele) at (5.4, 5.2)
+    {\textbf{Đóng gói \& Gửi Telemetry}\\{\scriptsize $V_{\text{bat}}$, Roll/Pitch/Yaw, State $\to$ CC1101}};
+
+\node[io] (write_log) at (5.4, 8.0)
+    {\textbf{Ghi Log không nghẽn}\\{\scriptsize Đẩy vào hàng đợi UART (Teleplot/\texttt{.csv})}};
+
+% Ket noi
+\draw[arr] (start) -- (chk_rf);
+\draw[arr] (chk_rf.west) -- node[lbl, above]{Đúng} (parse_cmd.east);
+\draw[arr] (parse_cmd) -- (chk_crc);
+\draw[arr] (chk_crc.south) -- node[lbl, left]{Đúng} (upd_sp.north);
+\draw[arr] (chk_crc.east) -- node[lbl, above]{Sai} (chk_timeout.west);
+\draw[arr] (chk_rf.south) -- node[lbl, right]{Sai} (chk_timeout.north);
+
+\draw[arr] (upd_sp.east) -- (read_bat.west);
+\draw[arr] (chk_timeout.south) -- (read_bat.north);
+\draw[arr] (read_bat) -- (chk_bat);
+
+\draw[arr] (chk_bat.east) -- node[lbl, above]{Đúng} (flag_bat.west);
+\draw[arr] (flag_bat) -- (send_tele);
+\draw[arr] (chk_bat.south) -- ++(0,-0.55) -| node[lbl, pos=0.25, below]{Sai} ($(send_tele.west)+(-0.9,0)$) -- (send_tele.west);
+
+\draw[arr] (send_tele) -- (write_log);
+
+% Vong lap chu ky
+\draw[arrLoop] (write_log.north) |- node[lbl, pos=0.75, above]{Lặp lại chu kỳ ($\ge 50\text{ Hz}$)} ($(start.east)+(0.8,0)$) -- (start.east);
+
+\end{tikzpicture}
+\end{document}

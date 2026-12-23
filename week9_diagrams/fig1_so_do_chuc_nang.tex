@@ -1,0 +1,156 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\setmainfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,backgrounds,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    block/.style={
+        rectangle,
+        draw=black, thick, fill=white,
+        text width=3.45cm, align=center,
+        minimum height=1.35cm, inner sep=5pt
+    },
+    wideblock/.style={
+        rectangle,
+        draw=black, thick, fill=white,
+        text width=3.95cm, align=center,
+        minimum height=1.35cm, inner sep=5pt
+    },
+    rfblock/.style={
+        rectangle,
+        draw=black, very thick, fill=white,
+        text width=2.45cm, align=center,
+        minimum height=1.75cm, inner sep=5pt
+    },
+    arrCtrl/.style={-{Stealth}, very thick, color=black},
+    arrSens/.style={-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt, color=black},
+    arrTele/.style={-{Stealth}, thick, dash pattern=on 6pt off 4pt, color=black},
+    arrSafe/.style={-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% ================= PHAN HE 1: TAY CAM RC (STM32F401) =================
+\node[block] (rc_joy) at (2.0, 11.4)
+    {\textbf{Đọc Joystick (ADC+DMA)}\\{\scriptsize Trái: Throttle, Yaw\\Phải: Pitch, Roll}};
+\node[block] (rc_btn) at (2.0, 7.8)
+    {\textbf{Xử lý nút nhấn (EXTI)}\\{\scriptsize Chống dội (Debounce)\\Button 1: ARM/DISARM\\Button 2: RTL}};
+\node[block] (rc_bat) at (2.0, 4.2)
+    {\textbf{Giám sát Pin RC (ADC)}\\{\scriptsize Đo điện áp Li-ion 1S\\Phát hiện ngưỡng pin yếu}};
+
+\node[block] (rc_proc) at (7.3, 11.4)
+    {\textbf{Chuẩn hóa \& Đóng gói}\\{\scriptsize Lọc nhiễu, Deadzone\\Map TAER1234 + CRC\\Tần số gửi $\ge 50\text{ Hz}$}};
+\node[block] (rc_fsm) at (7.3, 7.8)
+    {\textbf{Quản lý trạng thái RC}\\{\scriptsize Theo dõi ARM / RTL\\Cảnh báo mất sóng RF\\Cảnh báo pin Drone/RC}};
+\node[block] (rc_tft) at (7.3, 4.2)
+    {\textbf{Hiển thị TFT (SPI)}\\{\scriptsize Mức pin 2 phía, góc nghiêng\\Trạng thái bay \& mất gói}};
+
+\node[rfblock] (rc_rf) at (11.9, 7.8)
+    {\textbf{Driver RF\\CC1101 (RC)}\\{\scriptsize Giao tiếp SPI\\Phát lệnh / Thu\\Telemetry}};
+
+% ================= KENH TRUYEN VO TUYEN =================
+\node[rectangle, draw=black, thick, dashed, fill=white,
+      text width=2.5cm, align=center, inner sep=5pt] (rf_link) at (15.3, 7.8)
+    {\textbf{Sóng RF 2 chiều}\\{\scriptsize CC1101 ($\ge 50\text{ Hz}$)\\Độ trễ $\le 20\text{ ms}$}};
+
+% ================= PHAN HE 2: DRONE MINI (ESP32-C3) =================
+\node[rfblock] (dr_rf) at (18.7, 7.8)
+    {\textbf{Driver RF\\CC1101 (Drone)}\\{\scriptsize Giao tiếp SPI\\Nhận lệnh RC\\Gửi Telemetry}};
+
+\node[wideblock] (dr_imu) at (24.1, 11.9)
+    {\textbf{Driver 10DOF GY-801 (I2C)}\\{\scriptsize Đọc Gyro, Accel, Mag, Baro\\Hiệu chuẩn sai số tĩnh (Calib)}};
+
+\node[wideblock] (dr_est) at (24.1, 9.2)
+    {\textbf{Ước lượng tư thế (Filter)}\\{\scriptsize Bộ lọc bù / Quaternion\\Tính góc Roll, Pitch, Yaw}};
+
+\node[wideblock] (dr_fsm) at (24.1, 6.6)
+    {\textbf{Máy trạng thái \& Failsafe}\\{\scriptsize INIT $\to$ DISARM $\to$ ARM $\to$ FLY\\Mất RF 1s: cân bằng $0^\circ$; 2s: hạ cánh}};
+
+\node[wideblock] (dr_bat) at (24.1, 4.0)
+    {\textbf{Giám sát Pin LiPo 1S (ADC)}\\{\scriptsize Cầu chia áp + lọc trung bình\\Ngưỡng hạ cánh: $3{,}0\text{--}3{,}3\text{ V}$}};
+
+\node[wideblock] (dr_pid) at (30.1, 10.6)
+    {\textbf{Bộ điều khiển PID xếp tầng}\\{\scriptsize $\ge 500\text{ Hz}$ ($T \le 2{,}0\text{ ms}$)\\Vòng ngoài: Góc; Vòng trong: Tốc độ}};
+
+\node[wideblock] (dr_mix) at (30.1, 7.4)
+    {\textbf{Bộ trộn lực \& Driver PWM}\\{\scriptsize Khung X: $M_{1..4} = \text{Ga} \pm R \pm P \pm Y$\\PWM $\ge 20\text{ kHz} \to$ AO3400 + 4 Motor}};
+
+\node[wideblock] (dr_log) at (30.1, 4.2)
+    {\textbf{Ghi Log \& Teleplot (UART)}\\{\scriptsize $\ge 50\text{ bản ghi/s}$ (không nghẽn PID)\\Xuất \texttt{.csv} / Flash nội bộ}};
+
+% ================= KHUNG BAO PHAN HE (BACKGROUND) =================
+\begin{pgfonlayer}{background}
+    \draw[very thick, draw=black, fill=white]
+        (-0.25, 2.85) rectangle (13.45, 13.0);
+    \node[font=\bfseries, text=black, anchor=south] at (6.6, 13.1)
+        {PHÂN HỆ TAY CẦM RC (STM32F401 — STM32CubeIDE / HAL + DMA)};
+
+    \draw[very thick, draw=black, fill=white]
+        (17.15, 2.85) rectangle (33.35, 13.0);
+    \node[font=\bfseries, text=black, anchor=south] at (25.25, 13.1)
+        {PHÂN HỆ DRONE MINI (ESP32-C3 — PlatformIO / Arduino + FreeRTOS)};
+\end{pgfonlayer}
+
+% ================= KET NOI BEN TAY CAM RC =================
+\draw[arrCtrl] (rc_joy.east) -- node[lbl, above]{4 kênh} (rc_proc.west);
+\draw[arrSafe] (rc_btn.east) -- node[lbl, above]{ARM/RTL} (rc_fsm.west);
+\draw[arrSens] (rc_bat.east) -- ++(0.75,0) |- node[lbl, pos=0.25, right]{$V_{\text{RC}}$} ($(rc_fsm.west)+(0,-0.35)$);
+
+\draw[arrSafe] (rc_fsm.north) -- node[lbl, right]{Cờ trạng thái} (rc_proc.south);
+\draw[arrTele] (rc_fsm.south) -- node[lbl, right]{Trạng thái / Pin} (rc_tft.north);
+
+\draw[arrCtrl] (rc_proc.east) -| (rc_rf.north);
+\draw[arrTele] (rc_rf.west) -- node[lbl, above]{Telemetry} (rc_fsm.east);
+\draw[arrTele] (rc_rf.south) |- (rc_tft.east);
+
+% ================= KET NOI VO TUYEN =================
+\draw[arrCtrl] ($(rc_rf.east)+(0,0.45)$) -- (13.8, 8.25) |- (15.3, 9.25)
+    node[lbl, above]{Gói lệnh điều khiển (Uplink)} -| (16.8, 8.25) -- ($(dr_rf.west)+(0,0.45)$);
+
+\draw[arrTele] ($(dr_rf.west)+(0,-0.45)$) -- (16.8, 7.35) |- (15.3, 6.35)
+    node[lbl, below]{Telemetry phản hồi (Downlink)} -| (13.8, 7.35) -- ($(rc_rf.east)+(0,-0.45)$);
+
+% ================= KET NOI BEN DRONE =================
+\draw[arrCtrl] ($(dr_rf.east)+(0,0.45)$) -- (20.7, 8.25) -- (20.7, 10.62) -- (26.9, 10.62)
+    node[lbl, pos=0.18, above]{Setpoint R/P/Y/Ga} -- ($(dr_pid.west)+(0,0.02)$);
+
+\draw[arrSafe] ($(dr_rf.east)+(0,-0.15)$) -- (20.7, 7.65) |- ($(dr_fsm.west)+(0,0.22)$)
+    node[lbl, pos=0.25, right, align=left]{ARM/RTL\\Timeout};
+
+\draw[arrSens] (dr_imu.south) -- node[lbl, right]{Gyro, Accel} (dr_est.north);
+\draw[arrSens] (dr_imu.east) -| (dr_pid.north) node[lbl, pos=0.25, above]{Tốc độ góc (Gyro)};
+\draw[arrSens] (dr_est.east) -- (26.8, 9.2) |- ($(dr_pid.west)+(0,-0.35)$)
+    node[lbl, pos=0.28, left]{Góc R/P/Y};
+
+\draw[arrSafe] (dr_bat.north) -- node[lbl, right]{$V_{\text{bat}}$ / Low-Bat} (dr_fsm.south);
+\draw[arrTele] (dr_bat.west) -| ($(dr_rf.south)+(0.35,0)$);
+
+\draw[arrSafe] ($(dr_fsm.east)+(0,-0.15)$) -- (26.9, 6.45) |- ($(dr_mix.west)+(0,-0.2)$)
+    node[lbl, pos=0.72, below]{Cho phép / Ngắt};
+\draw[arrSafe] ($(dr_fsm.east)+(0,0.25)$) -- (27.1, 6.85) |- (28.5, 8.95)
+    node[lbl, pos=0.65, below]{Chế độ bay / RTL} -- ($(dr_pid.south)+(-1.6,0)$);
+\draw[arrTele] ($(dr_fsm.west)+(0,-0.28)$) -- (20.5, 6.32) -| ($(dr_rf.south)+(-0.35,0)$);
+
+\draw[arrCtrl] (dr_pid.south) -- node[lbl, right]{Lực chỉnh $U_R, U_P, U_Y$} (dr_mix.north);
+
+\draw[arrTele] ($(dr_est.west)+(0,-0.2)$) -- (20.5, 9.0) -| (dr_rf.north);
+\draw[arrTele] (dr_mix.south) -- node[lbl, right]{PWM / State} (dr_log.north);
+\draw[arrTele] (dr_pid.east) -- ++(0.75,0) |- (dr_log.east);
+\draw[arrTele] (dr_bat.east) -- (dr_log.west);
+
+% ================= CHU GIAI TIN HIEU (TRANG DEN) =================
+\node[rectangle, draw=black, thick, fill=white, inner sep=7pt] (legend) at (16.5, 1.5) {
+    \begin{tabular}{@{}cl@{\qquad\quad}cl@{}}
+        \tikz\draw[arrCtrl] (0,0) -- (0.9,0); & \textbf{Luồng điều khiển} (Lệnh RC, Setpoint, PID $\to$ PWM) &
+        \tikz\draw[arrTele] (0,0) -- (0.9,0); & \textbf{Luồng Telemetry / Log} (Pin, Góc, Trạng thái, TFT, CSV) \\
+        \tikz\draw[arrSens] (0,0) -- (0.9,0); & \textbf{Luồng cảm biến} (GY-801, Ước lượng góc, Pin ADC) &
+        \tikz\draw[arrSafe] (0,0) -- (0.9,0); & \textbf{Luồng an toàn / Failsafe} (ARM/DISARM, RTL, Pin yếu, Mất RF)
+    \end{tabular}
+};
+
+\end{tikzpicture}
+\end{document}

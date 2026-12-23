@@ -1,0 +1,98 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    startstop/.style={
+        ellipse, draw=black, very thick, fill=white,
+        minimum width=3.2cm, minimum height=0.95cm, align=center
+    },
+    io/.style={
+        trapezium, trapezium left angle=72, trapezium right angle=108,
+        draw=black, thick, fill=white,
+        minimum width=3.8cm, minimum height=0.95cm, align=center, inner sep=4pt
+    },
+    process/.style={
+        rectangle, draw=black, thick, fill=white,
+        text width=4.3cm, minimum height=0.95cm, align=center, inner sep=5pt
+    },
+    decision/.style={
+        diamond, aspect=2.1, draw=black, thick, fill=white,
+        text width=2.9cm, align=center, inner sep=2pt
+    },
+    arr/.style={-{Stealth}, thick, color=black},
+    arrLoop/.style={-{Stealth}, thick, dashed, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% Cot trai: Thu thap dau vao & Dong goi gui RF
+\node[startstop] (start) at (0, 11.2) {\textbf{Bắt đầu}};
+
+\node[process] (init) at (0, 9.6)
+    {\textbf{Khởi tạo hệ thống RC}\\{\scriptsize HAL, ADC+DMA, EXTI, SPI (CC1101, TFT)}};
+
+\node[io] (read_adc) at (0, 7.9)
+    {\textbf{Đọc ADC+DMA}\\{\scriptsize 4 kênh Joystick \& Pin RC}};
+
+\node[process] (norm) at (0, 6.2)
+    {\textbf{Lọc nhiễu \& Chuẩn hóa}\\{\scriptsize Deadzone, Map TAER1234}};
+
+\node[decision] (chk_btn) at (0, 4.1)
+    {\textbf{Có ngắt nút\\ARM / RTL?}};
+
+\node[process] (upd_flag) at (4.8, 4.1)
+    {\textbf{Cập nhật cờ lệnh}\\{\scriptsize Đổi trạng thái ARM/RTL}};
+
+\node[process] (pack_tx) at (0, 1.8)
+    {\textbf{Đóng gói \& Gửi RF}\\{\scriptsize Ghép TAER + Cờ + CRC $\to$ CC1101}};
+
+% Cot phai: Nhan Telemetry, Kiem tra Pin/Mat song & Hien thi TFT
+\node[decision] (chk_rx) at (9.6, 1.8)
+    {\textbf{Nhận được gói\\Telemetry?}};
+
+\node[process] (parse_rx) at (9.6, 4.1)
+    {\textbf{Kiểm tra CRC \& Giải mã}\\{\scriptsize Cập nhật $V_{\text{bat}}$, góc, trạng thái bay}};
+
+\node[process] (lost_rf) at (14.4, 1.8)
+    {\textbf{Tăng bộ đếm mất gói}\\{\scriptsize Bật cảnh báo mất sóng RF}};
+
+\node[decision] (chk_bat) at (9.6, 6.3)
+    {\textbf{Pin Drone / RC\\dưới ngưỡng?}};
+
+\node[process] (warn_bat) at (14.4, 6.3)
+    {\textbf{Bật cảnh báo pin yếu}\\{\scriptsize Nhấp nháy icon cảnh báo}};
+
+\node[process] (tft) at (9.6, 8.6)
+    {\textbf{Cập nhật màn hình TFT}\\{\scriptsize Vẽ mức pin, góc, trạng thái, sóng}};
+
+% Ket noi luong chinh
+\draw[arr] (start) -- (init);
+\draw[arr] (init) -- (read_adc);
+\draw[arr] (read_adc) -- (norm);
+\draw[arr] (norm) -- (chk_btn);
+
+\draw[arr] (chk_btn.east) -- node[lbl, above]{Đúng} (upd_flag.west);
+\draw[arr] (upd_flag.south) |- ($(pack_tx.north)+(0,0.45)$);
+\draw[arr] (chk_btn.south) -- node[lbl, left]{Sai} (pack_tx.north);
+
+\draw[arr] (pack_tx.east) -- (chk_rx.west);
+
+\draw[arr] (chk_rx.north) -- node[lbl, left]{Đúng} (parse_rx.south);
+\draw[arr] (chk_rx.east) -- node[lbl, above]{Sai} (lost_rf.west);
+\draw[arr] (lost_rf.north) |- ($(chk_bat.south)+(0,-0.45)$);
+
+\draw[arr] (parse_rx.north) -- (chk_bat.south);
+\draw[arr] (chk_bat.east) -- node[lbl, above]{Đúng} (warn_bat.west);
+\draw[arr] (warn_bat.north) |- ($(tft.south)+(0,-0.45)$);
+\draw[arr] (chk_bat.north) -- node[lbl, left]{Sai} (tft.south);
+
+% Vong lap chu ky (net dut) - di qua khe giua init va read_adc (y = 8.72)
+\draw[arrLoop] (tft.west) -- node[lbl, above]{Lặp lại chu kỳ ($\ge 50\text{ Hz}$)} (0, 8.6) -- (read_adc.north);
+
+\end{tikzpicture}
+\end{document}

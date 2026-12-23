@@ -1,0 +1,88 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\setmainfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    startstop/.style={
+        ellipse, draw=black, very thick, fill=white,
+        minimum width=3.2cm, minimum height=0.95cm, align=center
+    },
+    io/.style={
+        trapezium, trapezium left angle=72, trapezium right angle=108,
+        draw=black, thick, fill=white,
+        minimum width=4.0cm, minimum height=0.95cm, align=center, inner sep=4pt
+    },
+    process/.style={
+        rectangle, draw=black, thick, fill=white,
+        text width=4.6cm, minimum height=0.95cm, align=center, inner sep=5pt
+    },
+    decision/.style={
+        diamond, aspect=2.1, draw=black, thick, fill=white,
+        text width=3.0cm, align=center, inner sep=2pt
+    },
+    arr/.style={-{Stealth}, thick, color=black},
+    arrLoop/.style={-{Stealth}, thick, dashed, color=black},
+    lbl/.style={font=\scriptsize\bfseries, text=black, fill=white, inner sep=1.5pt}
+]
+
+% Cot trai: Khoi tao & Hieu chuan
+\node[startstop] (start) at (0, 10.6) {\textbf{Bắt đầu}};
+
+\node[process] (init_i2c) at (0, 9.0)
+    {\textbf{Khởi tạo I2C \& GY-801}\\{\scriptsize Cấu hình dải đo, tần số lấy mẫu}};
+
+\node[decision] (chk_who) at (0, 7.0)
+    {\textbf{Kết nối cảm biến\\hợp lệ?}};
+
+\node[process] (err_imu) at (-5.2, 7.0)
+    {\textbf{Báo lỗi IMU}\\{\scriptsize Không cho phép ARM}};
+
+\node[process] (calib) at (0, 4.7)
+    {\textbf{Hiệu chuẩn sai số tĩnh}\\{\scriptsize Giữ drone phẳng, tính trung bình bias}};
+
+\node[decision] (chk_calib) at (0, 2.5)
+    {\textbf{Đủ số mẫu\\hiệu chuẩn?}};
+
+% Cot phai: Vong lap doc & Loc bu uoc luong tu the
+\node[io] (read_raw) at (7.4, 9.0)
+    {\textbf{Đọc dữ liệu thô}\\{\scriptsize Gyro ($\omega_x, \omega_y, \omega_z$), Accel ($a_x, a_y, a_z$)}};
+
+\node[process] (sub_bias) at (7.4, 7.2)
+    {\textbf{Trừ bias \& Lọc thông thấp}\\{\scriptsize Loại nhiễu rung động cơ}};
+
+\node[process] (calc_acc) at (7.4, 5.4)
+    {\textbf{Tính góc từ Accel}\\{\scriptsize $\theta_{\text{acc}}, \phi_{\text{acc}}$ bằng hàm \texttt{atan2}}};
+
+\node[process] (comp_flt) at (7.4, 3.5)
+    {\textbf{Bộ lọc bù (Complementary)}\\{\scriptsize $\text{Góc} = \alpha(\text{Góc}_{\text{cũ}} + \omega\Delta t) + (1-\alpha)\text{Góc}_{\text{acc}}$}};
+
+\node[io] (out_att) at (7.4, 1.7)
+    {\textbf{Xuất tư thế (Roll, Pitch, Yaw)}\\{\scriptsize Gửi sang PID \& Telemetry}};
+
+% Ket noi
+\draw[arr] (start) -- (init_i2c);
+\draw[arr] (init_i2c) -- (chk_who);
+\draw[arr] (chk_who.west) -- node[lbl, above]{Sai} (err_imu.east);
+\draw[arr] (chk_who.south) -- node[lbl, left]{Đúng} (calib.north);
+\draw[arr] (calib) -- (chk_calib);
+\draw[arrLoop] (chk_calib.west) -- ++(-1.5,0) |- node[lbl, pos=0.25, left]{Sai} (calib.west);
+
+% Chuyen sang vong lap do chinh
+\draw[arr] (chk_calib.east) -- ++(1.3,0) |- node[lbl, pos=0.15, right]{Đúng} ($(read_raw.north)+(0,0.45)$) -- (read_raw.north);
+
+\draw[arr] (read_raw) -- (sub_bias);
+\draw[arr] (sub_bias) -- (calc_acc);
+\draw[arr] (calc_acc) -- (comp_flt);
+\draw[arr] (comp_flt) -- (out_att);
+
+% Vong lap doc lien tuc
+\draw[arrLoop] (out_att.east) -- ++(1.4,0) |- node[lbl, pos=0.25, right, align=left]{Lặp mỗi\\chu kỳ $\Delta t$} ($(read_raw.north east)+(0.6,0.45)$) -| (read_raw.north);
+
+\end{tikzpicture}
+\end{document}

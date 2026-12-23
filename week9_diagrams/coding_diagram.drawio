@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="so-do-chuc-nang-tuan9" name="Sơ đồ chức năng">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="710" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n11" value="PHÂN HỆ TAY CẦM RC (STM32F401 — STM32CubeIDE / HAL + DMA)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="590" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_rc" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="48" width="590" height="542" as="geometry"/>
+        </mxCell>
+        <mxCell id="n12" value="PHÂN HỆ DRONE MINI (ESP32-C3 — PlatformIO / Arduino + FreeRTOS)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#15803D;" vertex="1" parent="1">
+          <mxGeometry x="780" y="15" width="790" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_drone" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="48" width="790" height="542" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_joy" value="&lt;b&gt;Đọc Joystick (ADC+DMA)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Trái: Throttle, Yaw&lt;br&gt;Phải: Pitch, Roll&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="85" width="165" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_btn" value="&lt;b&gt;Xử lý nút nhấn (EXTI)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Chống dội (Debounce)&lt;br&gt;Button 1: ARM/DISARM&lt;br&gt;Button 2: RTL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="270" width="165" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_bat" value="&lt;b&gt;Giám sát Pin RC (ADC)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Đo điện áp Li-ion 1S&lt;br&gt;Phát hiện ngưỡng pin yếu&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="470" width="165" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_proc" value="&lt;b&gt;Chuẩn hóa &amp; Đóng gói&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Lọc nhiễu, Deadzone&lt;br&gt;Map TAER1234 + CRC&lt;br&gt;Tần số gửi ≥ 50 Hz&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="80" width="175" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_fsm" value="&lt;b&gt;Quản lý trạng thái RC&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Theo dõi ARM / RTL&lt;br&gt;Cảnh báo mất sóng RF&lt;br&gt;Cảnh báo pin Drone/RC&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="270" width="175" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_tft" value="&lt;b&gt;Hiển thị TFT (SPI)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Mức pin 2 phía, góc nghiêng&lt;br&gt;Trạng thái bay &amp; mất gói&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="470" width="175" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="rc_rf" value="&lt;b&gt;Driver RF&lt;br&gt;CC1101 (RC)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Giao tiếp SPI&lt;br&gt;Phát lệnh / Thu&lt;br&gt;Telemetry&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="495" y="262" width="100" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="rf_link" value="&lt;b&gt;Sóng RF 2 chiều&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;CC1101 (≥ 50 Hz)&lt;br&gt;Độ trễ ≤ 20 ms&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="642" y="275" width="106" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_rf" value="&lt;b&gt;Driver RF&lt;br&gt;CC1101 (Drone)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Giao tiếp SPI&lt;br&gt;Nhận lệnh RC&lt;br&gt;Gửi Telemetry&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="262" width="100" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_imu" value="&lt;b&gt;Driver 10DOF GY-801 (I2C)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Đọc Gyro, Accel, Mag, Baro&lt;br&gt;Hiệu chuẩn sai số tĩnh (Calib)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="990" y="68" width="205" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_est" value="&lt;b&gt;Ước lượng tư thế (Filter)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Bộ lọc bù / Quaternion&lt;br&gt;Tính góc Roll, Pitch, Yaw&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="990" y="200" width="205" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_fsm" value="&lt;b&gt;Máy trạng thái &amp; Failsafe&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;INIT → DISARM → ARM → FLY&lt;br&gt;Mất RF 1s: cân bằng 0°&lt;br&gt;Mất RF 2s: hạ cánh khẩn cấp&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="990" y="330" width="205" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_bat" value="&lt;b&gt;Giám sát Pin LiPo 1S (ADC)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Cầu chia áp + lọc trung bình&lt;br&gt;Ngưỡng hạ cánh: 3,0–3,3 V&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="990" y="480" width="205" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_pid" value="&lt;b&gt;Bộ điều khiển PID xếp tầng&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;≥ 500 Hz (T ≤ 2,0 ms)&lt;br&gt;Vòng ngoài: Góc&lt;br&gt;Vòng trong: Tốc độ góc&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="115" width="210" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_mix" value="&lt;b&gt;Bộ trộn lực &amp; Driver PWM&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Khung X: M1..4 = Ga ± R ± P ± Y&lt;br&gt;PWM ≥ 20 kHz → AO3400 + 4 Motor&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="295" width="210" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_log" value="&lt;b&gt;Ghi Log &amp; Teleplot (UART)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;≥ 50 bản ghi/s (không nghẽn PID)&lt;br&gt;Xuất .csv / Flash nội bộ&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="470" width="210" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n13" value="4 kênh" style="html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_joy" target="rc_proc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n14" value="ARM/RTL" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_btn" target="rc_fsm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n15" value="V_RC" style="html=1;rounded=1;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_bat" target="rc_fsm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="242" y="512"/>
+              <mxPoint x="242" y="341"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n16" value="Cờ trạng thái" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_fsm" target="rc_proc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n17" value="Trạng thái / Pin" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_fsm" target="rc_tft">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n18" value="" style="html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_proc" target="rc_rf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="128"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n19" value="Telemetry" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_rf" target="rc_fsm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n20" value="" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_rf" target="rc_tft">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="512"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n21" value="Gói lệnh điều khiển (Uplink)" style="html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="rc_rf" target="dr_rf">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <Array as="points">
+              <mxPoint x="622" y="290"/>
+              <mxPoint x="622" y="215"/>
+              <mxPoint x="768" y="215"/>
+              <mxPoint x="768" y="290"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n22" value="Telemetry phản hồi (Downlink)" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_rf" target="rc_rf">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <Array as="points">
+              <mxPoint x="768" y="345"/>
+              <mxPoint x="768" y="420"/>
+              <mxPoint x="622" y="420"/>
+              <mxPoint x="622" y="345"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n23" value="Setpoint R/P/Y/Ga" style="html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_rf" target="dr_pid">
+          <mxGeometry relative="1" as="geometry" x="0.15">
+            <Array as="points">
+              <mxPoint x="945" y="290"/>
+              <mxPoint x="945" y="174"/>
+              <mxPoint x="1245" y="174"/>
+              <mxPoint x="1245" y="162"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n24" value="ARM/RTL&lt;br&gt;Timeout" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_rf" target="dr_fsm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="328"/>
+              <mxPoint x="945" y="365"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n25" value="Gyro, Accel" style="html=1;rounded=1;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_imu" target="dr_est">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n26" value="Tốc độ góc (Gyro)" style="html=1;rounded=1;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_imu" target="dr_pid">
+          <mxGeometry relative="1" as="geometry" x="-0.25">
+            <Array as="points">
+              <mxPoint x="1425" y="108"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n27" value="Góc R/P/Y" style="html=1;rounded=1;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_est" target="dr_pid">
+          <mxGeometry relative="1" as="geometry" x="-0.2">
+            <Array as="points">
+              <mxPoint x="1265" y="240"/>
+              <mxPoint x="1265" y="186"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n28" value="V_bat / Low-Bat" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_bat" target="dr_fsm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n29" value="" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_bat" target="dr_rf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="520"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n30" value="Cho phép / Ngắt" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_fsm" target="dr_mix">
+          <mxGeometry relative="1" as="geometry" x="0.35">
+            <Array as="points">
+              <mxPoint x="1255" y="395"/>
+              <mxPoint x="1255" y="357"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n31" value="Chế độ bay / RTL" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_fsm" target="dr_pid">
+          <mxGeometry relative="1" as="geometry" x="0.35">
+            <Array as="points">
+              <mxPoint x="1285" y="365"/>
+              <mxPoint x="1285" y="250"/>
+              <mxPoint x="1372" y="250"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n32" value="" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_fsm" target="dr_rf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="405"/>
+              <mxPoint x="935" y="455"/>
+              <mxPoint x="825" y="455"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n33" value="Lực chỉnh U_R, U_P, U_Y" style="html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_pid" target="dr_mix">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n34" value="" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_est" target="dr_rf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="252"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n35" value="PWM / State" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_mix" target="dr_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n36" value="" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_pid" target="dr_log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1550" y="162"/>
+              <mxPoint x="1550" y="515"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n37" value="" style="html=1;rounded=1;strokeColor=#7E22CE;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dr_bat" target="dr_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="265" y="618" width="1060" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="n38" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#1D4ED8;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="640" as="sourcePoint"/>
+            <mxPoint x="345" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n39" value="&lt;b&gt;Luồng điều khiển&lt;/b&gt; (Lệnh RC, Setpoint, PID → PWM)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="355" y="628" width="430" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="n40" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#15803D;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="670" as="sourcePoint"/>
+            <mxPoint x="345" y="670" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n41" value="&lt;b&gt;Luồng cảm biến&lt;/b&gt; (GY-801, Ước lượng góc, Pin ADC)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="355" y="658" width="430" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="n42" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#7E22CE;strokeWidth=2;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="810" y="640" as="sourcePoint"/>
+            <mxPoint x="865" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n43" value="&lt;b&gt;Luồng Telemetry / Log&lt;/b&gt; (Pin, Góc, Trạng thái, TFT, CSV)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="875" y="628" width="440" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="n44" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="810" y="670" as="sourcePoint"/>
+            <mxPoint x="865" y="670" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n45" value="&lt;b&gt;Luồng an toàn / Failsafe&lt;/b&gt; (ARM/DISARM, RTL, Pin yếu, Mất RF)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="875" y="658" width="440" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="phan-lop-fsm-tuan9" name="Phân lớp &amp; Máy trạng thái">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n11" value="A. KIẾN TRÚC PHÂN LỚP &amp; PHÂN CHIA MODULE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="720" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pan_a" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="48" width="720" height="622" as="geometry"/>
+        </mxCell>
+        <mxCell id="lay1" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#EFF6FF;strokeColor=#60A5FA;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="38" y="68" width="684" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="n12" value="TẦNG 1: ỨNG DỤNG &amp; TÁC VỤ THỜI GIAN THỰC (Application / FreeRTOS Tasks)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="48" y="74" width="660" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="lay2" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#F0FDF4;strokeColor=#4ADE80;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="38" y="273" width="684" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="n13" value="TẦNG 2: XỬ LÝ &amp; THUẬT TOÁN (Middleware / Core Modules)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;" vertex="1" parent="1">
+          <mxGeometry x="48" y="279" width="660" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="lay3" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#FFFBEB;strokeColor=#FBBF24;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="38" y="478" width="684" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="n14" value="TẦNG 3: TRÌNH ĐIỀU KHIỂN PHẦN CỨNG (HAL / Peripheral Drivers)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="48" y="484" width="660" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1_ctrl" value="&lt;b&gt;Task_FlightControl&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Drone: FreeRTOS&lt;br&gt;Chu kỳ ≤ 2 ms (≥ 500 Hz)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="52" y="112" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1_rf" value="&lt;b&gt;Task_RF_Comm&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Drone &amp; RC&lt;br&gt;Chu kỳ ≤ 20 ms (≥ 50 Hz)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="222" y="112" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1_fsm" value="&lt;b&gt;Task_Safety_FSM&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Kiểm tra pin, RF timeout&lt;br&gt;Quản lý ARM / RTL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="392" y="112" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1_ui" value="&lt;b&gt;Task_Log_UI&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Drone: Teleplot/CSV&lt;br&gt;RC: Cập nhật màn TFT&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="562" y="112" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_att" value="&lt;b&gt;Attitude_Est&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Lọc nhiễu Gyro/Accel&lt;br&gt;Bộ lọc bù / Quaternion&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="52" y="317" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_pid" value="&lt;b&gt;Cascaded_PID&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Vòng ngoài (Góc)&lt;br&gt;Vòng trong (Tốc độ góc)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="222" y="317" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_mix" value="&lt;b&gt;Motor_Mixer&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Phân bổ lực khung X&lt;br&gt;Giới hạn bão hòa PWM&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="392" y="317" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_proto" value="&lt;b&gt;Proto_Safety&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Đóng gói/CRC gói tin&lt;br&gt;Logic Failsafe &amp; Pin yếu&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="562" y="317" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_imu" value="&lt;b&gt;GY801_I2C_Drv&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Đọc 10DOF (ESP32-C3)&lt;br&gt;Hiệu chuẩn Zero-bias&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="52" y="522" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_rf" value="&lt;b&gt;CC1101_SPI_Drv&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Thu/Phát RF 2 chiều&lt;br&gt;(ESP32-C3 &amp; STM32)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="222" y="522" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_pwm" value="&lt;b&gt;PWM_ADC_Drv&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;PWM ≥ 20 kHz (4 Motor)&lt;br&gt;ADC đo Pin LiPo/Li-ion&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="392" y="522" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_rc" value="&lt;b&gt;RC_IO_TFT_Drv&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;ADC+DMA 2 Joystick&lt;br&gt;EXTI Nút bấm &amp; TFT SPI&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="562" y="522" width="148" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="n15" value="" style="html=1;rounded=0;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#3B82F6;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_ctrl" target="m_att">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n16" value="" style="html=1;rounded=0;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#3B82F6;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_rf" target="m_pid">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n17" value="" style="html=1;rounded=0;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#3B82F6;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_fsm" target="m_mix">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n18" value="" style="html=1;rounded=0;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#3B82F6;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_ui" target="m_proto">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n19" value="" style="html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m_att" target="d_imu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n20" value="" style="html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m_pid" target="d_rf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n21" value="" style="html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m_mix" target="d_pwm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n22" value="" style="html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m_proto" target="d_rc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n23" value="B. SƠ ĐỒ MÁY TRẠNG THÁI HOẠT ĐỘNG DRONE (STATE MACHINE)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#7E22CE;" vertex="1" parent="1">
+          <mxGeometry x="770" y="15" width="800" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pan_b" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;fillColor=#F8FAFC;strokeColor=#9333EA;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="770" y="48" width="800" height="622" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_boot" value="&lt;b&gt;1. BOOT / CALIB&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Kiểm tra GY-801, CC1101, Pin&lt;br&gt;Hiệu chuẩn góc tĩnh 0°&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FAF5FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="72" width="200" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_disarm" value="&lt;b&gt;2. DISARMED (An toàn)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;PWM 4 motor = 0&lt;br&gt;Gửi Telemetry chờ lệnh&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="205" width="200" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_arm" value="&lt;b&gt;3. ARMED (Sẵn sàng)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Mở khóa động cơ (Idle)&lt;br&gt;Kiểm tra pin &amp; sóng RF&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="860" y="360" width="200" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_fly" value="&lt;b&gt;4. FLYING / STABILIZE&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Chạy PID ≥ 500 Hz&lt;br&gt;Nhận lệnh bay từ tay cầm RC&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="360" width="200" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_fs" value="&lt;b&gt;6. FAILSAFE (Sự cố RF)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Mất RF &gt; 1 s: Cân bằng 0°&lt;br&gt;Mất RF &gt; 2 s: Hạ cánh / Ngắt&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="860" y="545" width="200" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_rtl" value="&lt;b&gt;5. RTL / AUTO LAND&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;Đưa góc về 0°, giữ thăng bằng&lt;br&gt;Giảm ga từ từ để hạ cánh&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="545" width="200" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="n24" value="Calib OK" style="html=1;rounded=0;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_boot" target="s_disarm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n25" value="Nút ARM + Ga min" style="html=1;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_disarm" target="s_arm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="243"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n26" value="Nút DISARM / Timeout" style="html=1;rounded=1;strokeColor=#334155;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.65;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_arm" target="s_disarm">
+          <mxGeometry relative="1" as="geometry" x="0.2">
+            <Array as="points">
+              <mxPoint x="990" y="266"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n27" value="Tăng ga &gt; ngưỡng" style="html=1;rounded=0;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_arm" target="s_fly">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n28" value="Nút RTL hoặc&lt;br&gt;Pin ≤ 3,0–3,3 V" style="html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_fly" target="s_rtl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n29" value="Mất sóng RF (&gt; 1 s)" style="html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_fly" target="s_fs">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-25" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n30" value="Có lại RF (&lt; 2 s)" style="html=1;rounded=0;strokeColor=#15803D;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_fs" target="s_fly">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" y="14" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n31" value="Mất RF &gt; 2 s" style="html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_fs" target="s_rtl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="n32" value="Ngắt khẩn cấp&lt;br&gt;(DISARM)" style="html=1;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_fs" target="s_disarm">
+          <mxGeometry relative="1" as="geometry" x="-0.35">
+            <Array as="points">
+              <mxPoint x="810" y="588"/>
+              <mxPoint x="810" y="220"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n33" value="Hạ cánh xong&lt;br&gt;(PWM = 0)" style="html=1;rounded=1;strokeColor=#334155;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_rtl" target="s_disarm">
+          <mxGeometry relative="1" as="geometry" x="-0.35">
+            <Array as="points">
+              <mxPoint x="1525" y="588"/>
+              <mxPoint x="1525" y="243"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
