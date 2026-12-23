@@ -1,0 +1,86 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw=black,thick,fill=white},
+  lbl/.style={font=\scriptsize\bfseries,fill=white,inner sep=1.5pt,align=center},txt/.style={align=center,inner sep=0pt}]
+\draw[very thick] (-0.25,2.6) rectangle (13.6,13.2);
+\node[font=\bfseries,anchor=south] at (6.675,13.25) {PHÂN HỆ TAY CẦM RC (STM32F401, thuật toán: handset/*.c)};
+\draw[very thick] (17,2.6) rectangle (34.2,13.2);
+\node[font=\bfseries,anchor=south] at (25.6,13.25) {PHÂN HỆ DRONE MINI (ESP32-C3, ESP-IDF 5.3 + FreeRTOS)};
+\draw[-{Stealth}, very thick] (4.200,11.400) -- (5.350,11.400);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (4.050,7.800) -- (5.350,7.800);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt] (4.050,4.200) -- (4.700,4.200) -- (4.700,7.300) -- (5.350,7.300);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (7.300,8.850) -- (7.300,10.350);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (7.300,6.750) -- (7.300,5.050);
+\draw[-{Stealth}, very thick] (9.250,11.400) -- (11.900,11.400) -- (11.900,8.850);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (10.550,7.800) -- (9.250,7.800);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (11.900,6.750) -- (11.900,4.200) -- (9.250,4.200);
+\draw[-{Stealth}, very thick] (13.250,8.300) -- (13.750,8.300) -- (13.750,9.300) -- (16.900,9.300) -- (16.900,8.300) -- (17.250,8.300);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (17.250,7.300) -- (16.900,7.300) -- (16.900,6.300) -- (13.750,6.300) -- (13.750,7.300) -- (13.250,7.300);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (20.150,7.800) -- (21.000,7.800) -- (21.000,6.900) -- (22.050,6.900);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt] (24.300,11.050) -- (24.300,10.050);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt] (26.550,11.900) -- (30.600,11.900) -- (30.600,11.450);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt] (26.550,9.200) -- (27.300,9.200) -- (27.300,10.600) -- (28.350,10.600);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (24.300,4.850) -- (24.300,5.750);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (26.550,6.900) -- (27.600,6.900) -- (27.600,9.200) -- (30.000,9.200) -- (30.000,9.750);
+\draw[-{Stealth}, very thick] (31.400,9.750) -- (31.400,8.250);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (26.550,6.200) -- (27.600,6.200) -- (27.600,4.000) -- (28.350,4.000);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (22.050,6.200) -- (18.400,6.200) -- (18.400,6.750);
+\draw[box] (0.000,10.550) -- (0.000,12.250) -- (4.200,12.250) -- (4.200,10.550) -- cycle;
+\node[txt] at (2.1,11.4) {\textbf{Đọc Joystick (ADC+DMA)}\\[1pt]{\scriptsize Trái: Throttle, Yaw}\\{\scriptsize Phải: Pitch, Roll}};
+\draw[box] (0.150,6.750) -- (0.150,8.850) -- (4.050,8.850) -- (4.050,6.750) -- cycle;
+\node[txt] at (2.1,7.8) {\textbf{Xử lý nút nhấn}\\[1pt]{\scriptsize Chống dội 30 ms}\\{\scriptsize Nút 1: ARM/DISARM}\\{\scriptsize Nút 2: RTL (hạ cánh tại chỗ)}};
+\draw[box] (0.150,3.350) -- (0.150,5.050) -- (4.050,5.050) -- (4.050,3.350) -- cycle;
+\node[txt] at (2.1,4.2) {\textbf{Giám sát Pin RC (ADC)}\\[1pt]{\scriptsize Li-ion 1S, cảnh báo 3,4 V}\\{\scriptsize Độ trễ 0,15 V}};
+\draw[box] (5.350,10.350) -- (5.350,12.450) -- (9.250,12.450) -- (9.250,10.350) -- cycle;
+\node[txt] at (7.3,11.4) {\textbf{Chuẩn hóa \& Đóng gói}\\[1pt]{\scriptsize Lọc, Deadzone 5 \%}\\{\scriptsize TAER + Cờ + CRC-16}\\{\scriptsize Gửi 50 gói/s}};
+\draw[box] (5.350,6.750) -- (5.350,8.850) -- (9.250,8.850) -- (9.250,6.750) -- cycle;
+\node[txt] at (7.3,7.8) {\textbf{Quản lý trạng thái RC}\\[1pt]{\scriptsize Đồng bộ ARM với drone}\\{\scriptsize Báo mất sóng sau 0,5 s}\\{\scriptsize Cảnh báo pin Drone/RC}};
+\draw[box] (5.350,3.350) -- (5.350,5.050) -- (9.250,5.050) -- (9.250,3.350) -- cycle;
+\node[txt] at (7.3,4.2) {\textbf{Hiển thị TFT (SPI)}\\[1pt]{\scriptsize Pin 2 phía, góc, trạng thái}\\{\scriptsize Vẽ 10 lần/s}};
+\draw[box] (10.550,6.750) -- (10.550,8.850) -- (13.250,8.850) -- (13.250,6.750) -- cycle;
+\node[txt] at (11.9,7.8) {\textbf{Driver RF}\\\textbf{CC1101 (RC)}\\[1pt]{\scriptsize Phát lệnh}\\{\scriptsize Thu Telemetry}};
+\draw[box,dashed] (14.050,7.000) -- (14.050,8.600) -- (16.550,8.600) -- (16.550,7.000) -- cycle;
+\node[txt] at (15.3,7.8) {\textbf{Sóng RF}\\\textbf{2 chiều}\\[1pt]{\scriptsize Bán song công}\\{\scriptsize 50 Hz}};
+\draw[box] (17.250,6.750) -- (17.250,8.850) -- (20.150,8.850) -- (20.150,6.750) -- cycle;
+\node[txt] at (18.7,7.8) {\textbf{Driver RF}\\\textbf{CC1101 (Drone)}\\[1pt]{\scriptsize Nhận lệnh RC}\\{\scriptsize Trả lời Telemetry}};
+\draw[box] (22.050,11.050) -- (22.050,12.750) -- (26.550,12.750) -- (26.550,11.050) -- cycle;
+\node[txt] at (24.3,11.9) {\textbf{Driver GY-801 (I2C)}\\[1pt]{\scriptsize Đọc Gyro, Accel ở 500 Hz}\\{\scriptsize (Mag, Baro: chưa dùng)}};
+\draw[box] (22.050,8.350) -- (22.050,10.050) -- (26.550,10.050) -- (26.550,8.350) -- cycle;
+\node[txt] at (24.3,9.2) {\textbf{Ước lượng tư thế}\\[1pt]{\scriptsize Hiệu chuẩn, LPF, bộ lọc bù}\\{\scriptsize Yaw chỉ tích phân Gyro}};
+\draw[box] (22.050,5.750) -- (22.050,7.450) -- (26.550,7.450) -- (26.550,5.750) -- cycle;
+\node[txt] at (24.3,6.6) {\textbf{Máy trạng thái \& Failsafe}\\[1pt]{\scriptsize Mất RF 1 s: góc về 0°; 2 s: hạ cánh}\\{\scriptsize Lật > 60°, lỗi IMU: ngắt motor}};
+\draw[box] (22.050,3.150) -- (22.050,4.850) -- (26.550,4.850) -- (26.550,3.150) -- cycle;
+\node[txt] at (24.3,4.0) {\textbf{Giám sát Pin LiPo 1S (ADC)}\\[1pt]{\scriptsize Cảnh báo 3,5 V; hạ cánh 3,3 V}\\{\scriptsize Giữ 2 s, độ trễ 0,15 V}};
+\draw[box] (28.350,9.750) -- (28.350,11.450) -- (32.850,11.450) -- (32.850,9.750) -- cycle;
+\node[txt] at (30.6,10.6) {\textbf{Bộ điều khiển PID xếp tầng}\\[1pt]{\scriptsize 500 Hz (T = 2 ms)}\\{\scriptsize Vòng ngoài: Góc; Vòng trong: Tốc độ}};
+\draw[box] (28.350,6.550) -- (28.350,8.250) -- (32.850,8.250) -- (32.850,6.550) -- cycle;
+\node[txt] at (30.6,7.4) {\textbf{Bộ trộn lực \& Driver PWM}\\[1pt]{\scriptsize Khung X: M\textsubscript{1..4} = Ga ± R ± P ± Y}\\{\scriptsize PWM 20 kHz → AO3400 + 4 Motor}};
+\draw[box] (28.350,3.150) -- (28.350,4.850) -- (32.850,4.850) -- (32.850,3.150) -- cycle;
+\node[txt] at (30.6,4.0) {\textbf{Ghi Log (nối tiếp)}\\[1pt]{\scriptsize 50 bản ghi/s qua hàng đợi}\\{\scriptsize CSV hoặc Teleplot}};
+\node[lbl] at (4.7,11.65) {4 kênh};
+\node[lbl] at (4.7,8.08) {ARM/RTL};
+\node[lbl] at (4.7,5.6) {V\textsubscript{RC}};
+\node[lbl] at (7.3,9.6) {Cờ trạng thái};
+\node[lbl] at (7.3,5.9) {Trạng thái / Pin};
+\node[lbl] at (9.9,8.08) {Telemetry};
+\node[lbl] at (15.3,9.6) {Gói lệnh (Uplink)};
+\node[lbl] at (15.3,6.0) {Telemetry (Downlink)};
+\node[lbl] at (21,7.35) {Lệnh,\\mất RF};
+\node[lbl] at (24.3,10.55) {Gyro, Accel};
+\node[lbl] at (28.5,12.15) {Tốc độ góc (Gyro)};
+\node[lbl] at (27.3,9.8) {Góc R/P/Y};
+\node[lbl] at (24.3,5.3) {V\textsubscript{bat} / Pin yếu};
+\node[lbl] at (28.45,8.75) {Setpoint + chế độ motor};
+\node[lbl] at (32.2,8.95) {Lực chỉnh U\textsubscript{R}, U\textsubscript{P}, U\textsubscript{Y}};
+\node[lbl] at (27.6,5.1) {Hàng đợi};
+\node[lbl] at (20.3,6.0) {Trạng thái, Góc, Pin};
+\draw[box] (7.325,0.7999999999999999) rectangle (26.375,1.6);
+\draw[-{Stealth}, very thick] (7.525,1.2) -- (8.475,1.2);\node[anchor=west,font=\footnotesize\bfseries] at (8.525,1.2) {Luồng điều khiển};
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 2.5pt on 1.5pt off 2.5pt] (11.745,1.2) -- (12.695,1.2);\node[anchor=west,font=\footnotesize\bfseries] at (12.745,1.2) {Luồng cảm biến};
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (15.625,1.2) -- (16.575,1.2);\node[anchor=west,font=\footnotesize\bfseries] at (16.625,1.2) {Luồng Telemetry / Log};
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (20.695,1.2) -- (21.645,1.2);\node[anchor=west,font=\footnotesize\bfseries] at (21.695,1.2) {Luồng an toàn / Failsafe};
+\end{tikzpicture}
+\end{document}

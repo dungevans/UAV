@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = 'build_wokwi/flasher_args.json'
+elf = 'build_wokwi/uav_drone.elf'

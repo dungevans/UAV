@@ -1,0 +1,51 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw=black,thick,fill=white},
+  lbl/.style={font=\scriptsize\bfseries,fill=white,inner sep=1.5pt,align=center},txt/.style={align=center,inner sep=0pt}]
+\draw[thick,dashed] (-0.2,-0.5) rectangle (15.3,7.0);
+\draw[-{Stealth}, very thick] (7.000,11.700) -- (7.000,10.300);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (9.200,12.700) -- (10.200,12.700) -- (10.200,12.100) -- (9.200,12.100);
+\draw[-{Stealth}, very thick] (4.800,9.900) -- (1.600,9.900) -- (1.600,5.900);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (4.100,5.900) -- (4.100,9.300) -- (4.800,9.300);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (8.400,7.000) -- (8.400,8.900);
+\draw[-{Stealth}, very thick] (5.100,5.500) -- (10.400,5.500);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (10.400,4.800) -- (6.300,4.800) -- (6.300,1.700) -- (5.100,1.700);
+\draw[-{Stealth}, very thick] (5.100,1.200) -- (8.500,1.200) -- (8.500,4.550) -- (10.400,4.550);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (5.100,0.700) -- (10.400,0.700);
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (13.400,4.500) -- (13.400,1.900);
+\draw[-{Stealth}, very thick] (11.400,1.900) -- (11.400,4.500);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (14.600,1.200) -- (16.400,1.200) -- (16.400,9.600) -- (9.200,9.600);
+\draw[box,very thick] (4.800,11.700) -- (4.800,13.100) -- (9.200,13.100) -- (9.200,11.700) -- cycle;
+\node[txt] at (7,12.4) {\textbf{1. BOOT / CALIB}\\[1pt]{\scriptsize Khởi tạo \& hiệu chuẩn, motor tắt}};
+\draw[box] (4.800,8.900) -- (4.800,10.300) -- (9.200,10.300) -- (9.200,8.900) -- cycle;
+\node[txt] at (7,9.6) {\textbf{2. DISARMED}\\[1pt]{\scriptsize Khóa động cơ, PWM = 0}};
+\draw[box] (0.900,4.500) -- (0.900,5.900) -- (5.100,5.900) -- (5.100,4.500) -- cycle;
+\node[txt] at (3,5.2) {\textbf{3. ARMED}\\[1pt]{\scriptsize Motor quay chờ 6 \%}};
+\draw[box,very thick] (10.400,4.500) -- (10.400,5.900) -- (14.600,5.900) -- (14.600,4.500) -- cycle;
+\node[txt] at (12.5,5.2) {\textbf{4. FLYING}\\[1pt]{\scriptsize PID chạy, theo cần lái}};
+\draw[box,very thick,double,double distance=1.5pt] (0.900,0.500) -- (0.900,1.900) -- (5.100,1.900) -- (5.100,0.500) -- cycle;
+\node[txt] at (3,1.2) {\textbf{6. FAILSAFE}\\[1pt]{\scriptsize PID chạy, góc đặt 0°, giữ ga}};
+\draw[box] (10.400,0.500) -- (10.400,1.900) -- (14.600,1.900) -- (14.600,0.500) -- cycle;
+\node[txt] at (12.5,1.2) {\textbf{5. RTL / LAND}\\[1pt]{\scriptsize PID chạy, góc 0°, hạ ga dần}};
+\node[txt] at (7.5,-1.15) {{\scriptsize (*) Chỉ hủy được khi hạ cánh do người lái bấm RTL. Hạ cánh do pin yếu hoặc mất sóng kéo dài thì không hủy.}};
+\node[lbl] at (7,11) {Calib xong, IMU tốt};
+\node[lbl] at (12.1,12.4) {Bị lắc / nghiêng / lỗi IMU:\\làm lại};
+\node[lbl] at (-0.2,8.3) {Nhấn ARM khi đủ điều kiện:\\ga ≤ 5 \%, nghiêng < 15°,\\sóng tốt, IMU tốt, pin > 3,3 V};
+\node[lbl] at (4.15,8.0) {Mất sóng ≥ 1 s /\\Pin ≤ 3,3 V /\\quá 10 s};
+\node[lbl] at (10.6,8.0) {Từ mọi trạng thái 3–6:\\lệnh DISARM / lật > 60° quá 250 ms / lỗi IMU};
+\node[lbl] at (7.7,5.75) {Ga > 10 \%};
+\node[lbl] at (6.3,3.3) {Mất sóng\\≥ 1 s};
+\node[lbl] at (8.5,2.9) {Có lại sóng\\(10 gói liền)};
+\node[lbl] at (7.75,0.35) {Mất sóng ≥ 2 s / Pin ≤ 3,3 V};
+\node[lbl] at (13.75,3.2) {Nút RTL /\\Pin ≤ 3,3 V};
+\node[lbl] at (11.4,3.2) {Bấm RTL\\lần nữa (*)};
+\node[lbl] at (16.4,8.3) {Hạ ga xong\\(coi là chạm đất)};
+\draw[box] (0.970,-2.6) rectangle (13.930,-1.8000000000000003);
+\draw[-{Stealth}, very thick] (1.170,-2.2) -- (2.120,-2.2);\node[anchor=west,font=\footnotesize\bfseries] at (2.170,-2.2) {Chuyển bình thường};
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (5.730,-2.2) -- (6.680,-2.2);\node[anchor=west,font=\footnotesize\bfseries] at (6.730,-2.2) {Trở về an toàn};
+\draw[-{Stealth}, very thick, dash pattern=on 1.8pt off 2.5pt] (9.610,-2.2) -- (10.560,-2.2);\node[anchor=west,font=\footnotesize\bfseries] at (10.610,-2.2) {Sự cố / Khẩn cấp};
+\end{tikzpicture}
+\end{document}

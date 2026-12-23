@@ -1,0 +1,18 @@
+menu "UAV mini"
+    choice UAV_TARGET
+        prompt "Moi truong chay"
+        default UAV_TARGET_HW
+        config UAV_TARGET_HW
+            bool "Phan cung that: GY-801 + CC1101 + 4 motor"
+        config UAV_TARGET_WOKWI
+            bool "Wokwi: MPU6050 thay GY-801, chiet ap + nut nhan thay tay cam"
+        config UAV_TARGET_SIL
+            bool "SIL: cam bien, tay cam va drone deu la mo hinh (chay duoc tren QEMU)"
+    endchoice
+    config UAV_FAILSAFE_W12
+        bool "Dung nguong failsafe tuan 12 (300/1000 ms) thay cho tuan 9 (1000/2000 ms)"
+        default n
+    config UAV_LOG_TELEPLOT
+        bool "In log theo dinh dang Teleplot thay cho CSV"
+        default n
+endmenu

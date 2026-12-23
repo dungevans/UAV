@@ -1,0 +1,95 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw=black,thick,fill=white},
+  lbl/.style={font=\scriptsize\bfseries,fill=white,inner sep=1.5pt,align=center},txt/.style={align=center,inner sep=0pt}]
+\draw[thick,dashed] (-4.4,-2.4) rectangle (9.3,14.2);
+\node[font=\footnotesize\bfseries,anchor=north west] at (-4.300000000000001,14.149999999999999) {TASK TRUYỀN THÔNG (theo gói RF)};
+\draw[thick,dashed] (9.8,-2.4) rectangle (18.9,14.2);
+\node[font=\footnotesize\bfseries,anchor=north west] at (9.9,14.149999999999999) {TASK AN TOÀN (100 Hz)};
+\draw[thick,dashed] (19.4,-2.4) rectangle (26.6,14.2);
+\node[font=\footnotesize\bfseries,anchor=north west] at (19.5,14.149999999999999) {TASK LOG (50 Hz)};
+\draw[-{Stealth}, thick] (0.000,12.100) -- (0.000,11.550);
+\draw[-{Stealth}, thick] (0.000,10.250) -- (0.000,9.750);
+\draw[-{Stealth}, thick] (0.000,7.650) -- (0.000,7.050);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (-2.200,8.700) -- (-3.300,8.700) -- (-3.300,10.900) -- (-2.450,10.900);
+\draw[-{Stealth}, thick] (2.200,6.000) -- (4.000,6.000);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (6.400,6.800) -- (6.400,10.900) -- (2.450,10.900);
+\draw[-{Stealth}, thick] (0.000,4.950) -- (0.000,4.400);
+\draw[-{Stealth}, thick] (0.000,2.000) -- (0.000,1.550);
+\draw[-{Stealth}, thick] (2.450,3.200) -- (3.400,3.200) -- (3.400,-1.100) -- (2.500,-1.100);
+\draw[-{Stealth}, thick] (0.000,0.250) -- (0.000,-0.350);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (-2.500,-1.100) -- (-3.900,-1.100) -- (-3.900,11.800) -- (0.000,11.800) -- (0.000,11.550);
+\draw[-{Stealth}, thick] (14.200,12.100) -- (14.200,11.550);
+\draw[-{Stealth}, thick] (14.200,10.250) -- (14.200,9.750);
+\draw[-{Stealth}, thick] (14.200,8.050) -- (14.200,7.550);
+\draw[-{Stealth}, thick] (14.200,5.850) -- (14.200,5.400);
+\draw[-{Stealth}, thick] (14.200,3.800) -- (14.200,3.450);
+\draw[-{Stealth}, thick] (14.200,1.350) -- (14.200,0.700);
+\draw[-{Stealth}, thick] (14.200,-0.400) -- (14.200,-1.000);
+\draw[-{Stealth}, thick] (12.000,2.400) -- (11.200,2.400) -- (11.200,-1.500) -- (12.400,-1.500);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (14.200,-2.000) -- (14.200,-2.200) -- (10.300,-2.200) -- (10.300,11.800) -- (14.200,11.800) -- (14.200,11.550);
+\draw[-{Stealth}, thick] (23.000,12.100) -- (23.000,11.550);
+\draw[-{Stealth}, thick] (23.000,10.250) -- (23.000,9.600);
+\draw[-{Stealth}, thick] (23.000,7.400) -- (23.000,6.550);
+\draw[-{Stealth}, thick] (23.000,5.250) -- (23.000,4.450);
+\draw[-{Stealth}, thick] (25.300,8.500) -- (26.000,8.500) -- (26.000,3.700) -- (25.450,3.700);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (16.700,0.150) -- (19.900,0.150) -- (19.900,10.900) -- (20.550,10.900);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (23.000,2.950) -- (23.000,1.900) -- (20.300,1.900) -- (20.300,11.800) -- (23.000,11.800) -- (23.000,11.550);
+\draw[box,very thick] (0.000,12.600) ellipse [x radius=1.700,y radius=0.500];
+\node[txt] at (0,12.6) {\textbf{Bắt đầu}};
+\draw[box] (-2.600,10.250) -- (-2.300,11.550) -- (2.600,11.550) -- (2.300,10.250) -- cycle;
+\node[txt] at (0,10.9) {\textbf{Chờ gói RF từ CC1101}\\[1pt]{\scriptsize Tối đa 5 ms, báo bằng ngắt GDO0}};
+\draw[box] (-2.200,8.700) -- (0.000,9.750) -- (2.200,8.700) -- (0.000,7.650) -- cycle;
+\node[txt] at (0,8.7) {\textbf{Có gói mới?}};
+\draw[box] (-2.200,6.000) -- (0.000,7.050) -- (2.200,6.000) -- (0.000,4.950) -- cycle;
+\node[txt] at (0,6) {\textbf{CRC hợp lệ?}};
+\draw[box] (4.000,5.200) -- (4.000,6.800) -- (8.800,6.800) -- (8.800,5.200) -- cycle;
+\node[txt] at (6.4,6) {\textbf{Tăng bộ đếm lỗi CRC}\\[1pt]{\scriptsize KHÔNG reset thời gian mất RF}\\{\scriptsize Không trả lời}};
+\draw[box] (-2.450,3.200) -- (0.000,4.400) -- (2.450,3.200) -- (0.000,2.000) -- cycle;
+\node[txt] at (0,3.2) {\textbf{Gói có cờ SYNC?}\\[1pt]{\scriptsize (tay cầm vừa bật)}};
+\draw[box] (-2.450,0.250) -- (-2.450,1.550) -- (2.450,1.550) -- (2.450,0.250) -- cycle;
+\node[txt] at (0,0.9) {\textbf{Cập nhật lệnh lái, ARM/RTL}\\[1pt]{\scriptsize Reset thời gian mất RF}};
+\draw[box] (-2.500,-1.850) -- (-2.500,-0.350) -- (2.500,-0.350) -- (2.500,-1.850) -- cycle;
+\node[txt] at (0,-1.1) {\textbf{Đóng gói \& Trả lời Telemetry}\\[1pt]{\scriptsize V\textsubscript{bat}, góc, trạng thái, \% mất gói + CRC}};
+\draw[box,very thick] (14.200,12.600) ellipse [x radius=1.700,y radius=0.500];
+\node[txt] at (14.2,12.6) {\textbf{Bắt đầu}};
+\draw[box] (11.600,10.250) -- (11.900,11.550) -- (16.800,11.550) -- (16.500,10.250) -- cycle;
+\node[txt] at (14.2,10.9) {\textbf{Đọc ADC Pin LiPo 1S}\\[1pt]{\scriptsize Trung bình 8 mẫu + lọc trượt}};
+\draw[box] (11.500,8.050) -- (11.500,9.750) -- (16.900,9.750) -- (16.900,8.050) -- cycle;
+\node[txt] at (14.2,8.9) {\textbf{Cập nhật cờ pin}\\[1pt]{\scriptsize ≤ 3,5 V: cảnh báo; ≤ 3,3 V: hạ cánh}\\{\scriptsize Phải giữ đủ 2 s, độ trễ 0,15 V}};
+\draw[box] (11.500,5.850) -- (11.500,7.550) -- (16.900,7.550) -- (16.900,5.850) -- cycle;
+\node[txt] at (14.2,6.7) {\textbf{Tính thời gian mất RF}\\[1pt]{\scriptsize Từ gói hợp lệ gần nhất; sóng chập chờn}\\{\scriptsize phải có 10 gói liền mới coi là hồi phục}};
+\draw[box] (11.500,3.800) -- (11.500,5.400) -- (16.900,5.400) -- (16.900,3.800) -- cycle;
+\node[txt] at (14.2,4.6) {\textbf{Chạy máy trạng thái (Hình 3)}\\[1pt]{\scriptsize ≥ 1 s: FAILSAFE; ≥ 2 s: LAND}\\{\scriptsize Xuất Setpoint + chế độ motor}};
+\draw[box] (12.000,2.400) -- (14.200,3.450) -- (16.400,2.400) -- (14.200,1.350) -- cycle;
+\node[txt] at (14.2,2.4) {\textbf{Đủ 20 ms?}};
+\draw[box] (11.700,-0.400) -- (11.700,0.700) -- (16.700,0.700) -- (16.700,-0.400) -- cycle;
+\node[txt] at (14.2,0.15) {\textbf{Đẩy bản ghi vào hàng đợi}\\[1pt]{\scriptsize Đầy thì bỏ và đếm, không chờ}};
+\draw[box,very thick] (14.200,-1.500) ellipse [x radius=1.800,y radius=0.500];
+\node[txt] at (14.2,-1.5) {\textbf{Chờ đủ 10 ms}};
+\draw[box,very thick] (23.000,12.600) ellipse [x radius=1.700,y radius=0.500];
+\node[txt] at (23,12.6) {\textbf{Bắt đầu}};
+\draw[box] (20.400,10.250) -- (20.700,11.550) -- (25.600,11.550) -- (25.300,10.250) -- cycle;
+\node[txt] at (23,10.9) {\textbf{Chờ bản ghi}\\[1pt]{\scriptsize Hàng đợi 64 bản ghi}};
+\draw[box] (20.700,8.500) -- (23.000,9.600) -- (25.300,8.500) -- (23.000,7.400) -- cycle;
+\node[txt] at (23,8.5) {\textbf{Đổi trạng thái?}};
+\draw[box] (20.600,5.250) -- (20.600,6.550) -- (25.400,6.550) -- (25.400,5.250) -- cycle;
+\node[txt] at (23,5.9) {\textbf{In dòng sự kiện}\\[1pt]{\scriptsize Trạng thái cũ → mới (lý do)}};
+\draw[box] (20.400,2.950) -- (20.700,4.450) -- (25.600,4.450) -- (25.300,2.950) -- cycle;
+\node[txt] at (23,3.7) {\textbf{In ra cổng nối tiếp}\\[1pt]{\scriptsize CSV hoặc Teleplot}\\{\scriptsize (ưu tiên thấp nhất)}};
+\node[lbl] at (0.5,7.35) {Đúng};
+\node[lbl] at (-2.75,8.95) {Sai};
+\node[lbl] at (3.1,6.25) {Sai};
+\node[lbl] at (0.5,4.65) {Đúng};
+\node[lbl] at (0.5,1.77) {Sai};
+\node[lbl] at (2.9,3.45) {Đúng};
+\node[lbl] at (14.7,1.0) {Đúng};
+\node[lbl] at (11.6,2.65) {Sai};
+\node[lbl] at (23.5,6.98) {Đúng};
+\node[lbl] at (25.75,8.75) {Sai};
+\node[lbl] at (17.8,0.15) {Hàng đợi};
+\end{tikzpicture}
+\end{document}

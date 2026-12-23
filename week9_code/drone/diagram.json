@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "author": "UAV mini",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": -120,
+      "left": 150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "bat",
+      "top": 220,
+      "left": -200,
+      "attrs": {
+        "value": "800",
+        "label": "Pin 3,0-4,2 V"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "thr",
+      "top": 220,
+      "left": -90,
+      "attrs": {
+        "value": "512",
+        "label": "Ga"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "roll",
+      "top": 220,
+      "left": 20,
+      "attrs": {
+        "value": "512",
+        "label": "Roll"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pitch",
+      "top": 220,
+      "left": 130,
+      "attrs": {
+        "value": "512",
+        "label": "Pitch"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "bArm",
+      "top": 330,
+      "left": -200,
+      "attrs": {
+        "color": "green",
+        "label": "ARM/DISARM"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "bRtl",
+      "top": 330,
+      "left": -90,
+      "attrs": {
+        "color": "yellow",
+        "label": "RTL"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "bRf",
+      "top": 340,
+      "left": 60,
+      "attrs": {
+        "color": "red",
+        "label": "Giu = mat song"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "m1",
+      "top": -40,
+      "left": 260,
+      "attrs": {
+        "color": "red",
+        "label": "M1"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 40,
+      "left": 250,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "m2",
+      "top": -40,
+      "left": 310,
+      "attrs": {
+        "color": "red",
+        "label": "M2"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 40,
+      "left": 300,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "m3",
+      "top": -40,
+      "left": 360,
+      "attrs": {
+        "color": "red",
+        "label": "M3"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 40,
+      "left": 350,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "m4",
+      "top": -40,
+      "left": 410,
+      "attrs": {
+        "color": "red",
+        "label": "M4"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 40,
+      "left": 400,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "imu:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "imu:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "imu:SDA",
+      "esp:8",
+      "green",
+      []
+    ],
+    [
+      "imu:SCL",
+      "esp:9",
+      "gold",
+      []
+    ],
+    [
+      "bat:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bat:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "bat:SIG",
+      "esp:0",
+      "blue",
+      []
+    ],
+    [
+      "thr:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "thr:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "thr:SIG",
+      "esp:1",
+      "blue",
+      []
+    ],
+    [
+      "roll:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "roll:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "roll:SIG",
+      "esp:3",
+      "blue",
+      []
+    ],
+    [
+      "pitch:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pitch:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "pitch:SIG",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "bArm:1.l",
+      "esp:18",
+      "green",
+      []
+    ],
+    [
+      "bArm:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bRtl:1.l",
+      "esp:19",
+      "green",
+      []
+    ],
+    [
+      "bRtl:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bRf:1.l",
+      "esp:2",
+      "red",
+      []
+    ],
+    [
+      "bRf:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "m1:A",
+      "esp:5",
+      "orange",
+      []
+    ],
+    [
+      "m1:C",
+      "r1:1",
+      "gray",
+      []
+    ],
+    [
+      "r1:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "m2:A",
+      "esp:6",
+      "orange",
+      []
+    ],
+    [
+      "m2:C",
+      "r2:1",
+      "gray",
+      []
+    ],
+    [
+      "r2:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "m3:A",
+      "esp:7",
+      "orange",
+      []
+    ],
+    [
+      "m3:C",
+      "r3:1",
+      "gray",
+      []
+    ],
+    [
+      "r3:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "m4:A",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "m4:C",
+      "r4:1",
+      "gray",
+      []
+    ],
+    [
+      "r4:2",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ]
+}

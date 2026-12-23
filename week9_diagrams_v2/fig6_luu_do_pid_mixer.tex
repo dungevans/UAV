@@ -1,0 +1,52 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw=black,thick,fill=white},
+  lbl/.style={font=\scriptsize\bfseries,fill=white,inner sep=1.5pt,align=center},txt/.style={align=center,inner sep=0pt}]
+\draw[-{Stealth}, thick] (0.000,11.900) -- (0.000,11.350);
+\draw[-{Stealth}, thick] (0.000,10.050) -- (0.000,9.450);
+\draw[-{Stealth}, thick] (-3.100,8.000) -- (-4.400,8.000);
+\draw[-{Stealth}, thick] (0.000,6.550) -- (0.000,6.000);
+\draw[-{Stealth}, thick] (0.000,4.800) -- (0.000,4.250);
+\draw[-{Stealth}, thick] (0.000,2.950) -- (0.000,2.400);
+\draw[-{Stealth}, thick] (0.000,0.800) -- (0.000,0.300);
+\draw[-{Stealth}, thick] (2.700,-0.500) -- (3.900,-0.500) -- (3.900,11.500) -- (8.400,11.500) -- (8.400,10.950);
+\draw[-{Stealth}, thick] (8.400,8.250) -- (8.400,7.550);
+\draw[-{Stealth}, thick] (8.400,6.250) -- (8.400,5.550);
+\draw[-{Stealth}, thick] (8.400,4.250) -- (8.400,3.450);
+\draw[-{Stealth}, thick] (8.400,2.150) -- (8.400,1.400);
+\draw[-{Stealth}, thick] (-7.000,7.050) -- (-7.000,-1.900) -- (4.700,-1.900) -- (4.700,2.800) -- (5.950,2.800);
+\draw[-{Stealth}, thick, dash pattern=on 6pt off 4pt] (10.200,0.900) -- (11.800,0.900) -- (11.800,12.400) -- (2.000,12.400);
+\draw[box,very thick] (0.000,12.400) ellipse [x radius=2.000,y radius=0.500];
+\node[txt] at (0,12.4) {\textbf{Bắt đầu chu kỳ PID}};
+\draw[box] (-2.700,10.050) -- (-2.400,11.350) -- (2.700,11.350) -- (2.400,10.050) -- cycle;
+\node[txt] at (0,10.7) {\textbf{Nhận Setpoint, Góc, Gyro}\\[1pt]{\scriptsize FAILSAFE và LAND: góc đặt = 0°}};
+\draw[box] (-3.100,8.000) -- (0.000,9.450) -- (3.100,8.000) -- (0.000,6.550) -- cycle;
+\node[txt] at (0,8) {\textbf{Trạng thái FLYING /}\\\textbf{FAILSAFE / LAND}\\[1pt]{\scriptsize và IMU tốt?}};
+\draw[box] (-9.600,7.050) -- (-9.600,8.950) -- (-4.400,8.950) -- (-4.400,7.050) -- cycle;
+\node[txt] at (-7,8) {\textbf{Reset toàn bộ PID, I = 0}\\[1pt]{\scriptsize ARMED: PWM\textsubscript{1..4} = 6 \% (quay chờ)}\\{\scriptsize DISARMED, BOOT, lỗi IMU: PWM\textsubscript{1..4} = 0}};
+\draw[box] (-2.700,4.800) -- (-2.700,6.000) -- (2.700,6.000) -- (2.700,4.800) -- cycle;
+\node[txt] at (0,5.4) {\textbf{Nếu Ga < 5 \%: xóa I}\\[1pt]{\scriptsize Còn trên đất, không tích lũy}};
+\draw[box] (-2.700,2.950) -- (-2.700,4.250) -- (2.700,4.250) -- (2.700,2.950) -- cycle;
+\node[txt] at (0,3.6) {\textbf{Vòng ngoài: PID Góc (Roll, Pitch)}\\[1pt]{\scriptsize e\textsubscript{θ} = θ\textsubscript{đặt} − θ\textsubscript{đo} → ω\textsubscript{đặt} (tối đa 200°/s)}};
+\draw[box] (-2.700,0.800) -- (-2.700,2.400) -- (2.700,2.400) -- (2.700,0.800) -- cycle;
+\node[txt] at (0,1.6) {\textbf{Vòng trong: PID Tốc độ góc}\\[1pt]{\scriptsize e\textsubscript{ω} = ω\textsubscript{đặt} − ω\textsubscript{đo} → U\textsubscript{R}, U\textsubscript{P}, U\textsubscript{Y}}\\{\scriptsize Yaw chỉ có vòng trong}};
+\draw[box] (-2.700,-1.300) -- (-2.700,0.300) -- (2.700,0.300) -- (2.700,-1.300) -- cycle;
+\node[txt] at (0,-0.5) {\textbf{Giới hạn tích phân (Anti-windup)}\\[1pt]{\scriptsize Kẹp I ở ±0,10; đầu ra U ở ±0,30}\\{\scriptsize U bão hòa thì ngừng tích lũy I}};
+\draw[box] (5.900,8.250) -- (5.900,10.950) -- (10.900,10.950) -- (10.900,8.250) -- cycle;
+\node[txt] at (8.4,9.6) {\textbf{Bộ trộn lực khung X}\\[1pt]{\scriptsize M\textsubscript{1} = Ga − U\textsubscript{P} + U\textsubscript{R} − U\textsubscript{Y}}\\{\scriptsize M\textsubscript{2} = Ga − U\textsubscript{P} − U\textsubscript{R} + U\textsubscript{Y}}\\{\scriptsize M\textsubscript{3} = Ga + U\textsubscript{P} − U\textsubscript{R} − U\textsubscript{Y}}\\{\scriptsize M\textsubscript{4} = Ga + U\textsubscript{P} + U\textsubscript{R} + U\textsubscript{Y}}};
+\draw[box] (5.900,6.250) -- (5.900,7.550) -- (10.900,7.550) -- (10.900,6.250) -- cycle;
+\node[txt] at (8.4,6.9) {\textbf{Giữ lực chỉnh khi ga cao}\\[1pt]{\scriptsize Có M > 100 \%: hạ bớt Ga chung}};
+\draw[box] (5.900,4.250) -- (5.900,5.550) -- (10.900,5.550) -- (10.900,4.250) -- cycle;
+\node[txt] at (8.4,4.9) {\textbf{Giới hạn bão hòa PWM}\\[1pt]{\scriptsize Kẹp M\textsubscript{1..4} trong [6 \%, 100 \%]}};
+\draw[box] (5.800,2.150) -- (6.100,3.450) -- (11.000,3.450) -- (10.700,2.150) -- cycle;
+\node[txt] at (8.4,2.8) {\textbf{Xuất 4 kênh PWM 20 kHz}\\[1pt]{\scriptsize Điều khiển 4 MOSFET AO3400}};
+\draw[box,very thick] (8.400,0.900) ellipse [x radius=1.800,y radius=0.500];
+\node[txt] at (8.4,0.9) {\textbf{Chờ chu kỳ kế}};
+\node[lbl] at (-3.75,8.25) {Sai};
+\node[lbl] at (0.5,6.27) {Đúng};
+\node[lbl] at (11.8,6) {Lặp\\500 Hz};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,150 @@
+
+1. Goi tin + CRC (Hinh 4, 7)
+  [DAT ] CRC-16/CCITT-FALSE chuan = 0x29B1
+  [DAT ] Goi lenh dong/mo dung, 14 byte
+  [DAT ] Loai 6328/6328 goi hong 1-2 bit
+  [DAT ] Loai goi dung CRC nhung sai dia chi cap
+  [DAT ] Telemetry dong/mo dung, 20 byte
+
+2. Uoc luong tu the (Hinh 5)
+  [DAT ] Goc tinh 0/+-10/+-20 do: sai so lon nhat 0.08 do (yeu cau <= 1,5)
+  [DAT ] Lac drone luc hieu chuan: tu choi va lam lai (3 lan)
+  [DAT ] Nghieng 20 do + xoay 120 do/s: sai so 0.32 do
+
+3. PID + bo tron luc (Hinh 6)
+  [DAT ] Roll phai: tang M1, M4 (ben trai)
+  [DAT ] Pitch tien: tang M3, M4 (phia sau)
+  [DAT ] Yaw phai: tang cap cheo M2, M4
+  [DAT ] Ga 100%: van giu du luc chinh roll (chenh 0.40)
+  [DAT ] Anti-windup: I bi kep o 0.10
+
+4. ARM/DISARM (Hinh 3, TC-F01)
+  [DAT ] Dang hieu chuan: BOOT, motor tat
+  [DAT ] Hieu chuan xong: DISARMED
+  [DAT ] ARM -> DISARM lap lai: 10/10
+  [DAT ] Giu san nut ARM khi bat nguon: DISARMED
+  [DAT ] Tu choi ARM khi ga 10%
+  [DAT ] Tu choi ARM khi ga 50%
+  [DAT ] Tu choi ARM khi nghieng 20 do
+  [DAT ] Tu choi ARM khi pin can
+  [DAT ] Tu choi ARM khi loi IMU
+  [DAT ] Tu choi ARM khi mat song
+
+5. Bay vong kin (Hinh 5 + 6 + 7, tren mo hinh vat ly)
+  [DAT ] Treo 10 s: FLYING, do cao 0.97 m, nghieng lon nhat 0.33 do (<= 5)
+  [DAT ] Day lech +-20 do: ve +-3 do sau 382 ms (<= 1000), vot lo 0.1 do (<= 6)
+  [DAT ] Gat roll phai 50%: nghieng 11.1 do, troi sang phai
+  [DAT ] Gat pitch tien 50%: chui 11.3 do, tien ve truoc
+  [DAT ] Gat yaw phai: xoay phai 24 do trong 0,5 s
+  [DAT ] Mo men nhieu 4 mN.m trong 10 s roi tat: lech toi da 7.5 / 7.8 do, ve +-5 do sau 780 ms (<= 2000)
+
+6. Failsafe RF (Hinh 3, 7; TC-F06, TC-NF07). Nguong dang dung: 1000 / 2000 ms
+  [DAT ] Mat song hoan toan: dua ve 0 do -> ha canh -> khoa motor tren mat dat, 10/10
+  [DAT ] Thoi gian muc 1: 1000-1000 ms, muc 2: 2000-2000 ms (sai lech <= 50)
+  [DAT ] Co lai song: ve FLYING, ga 0.66, buoc nhay ga lon nhat 0.001
+  [DAT ] Song chap chon 2 goi/s: van vao FAILSAFE roi LAND
+  [DAT ] Nhan lien tuc goi hong CRC (50 goi): van tinh la mat song
+  [DAT ] Mat 10% goi: van bay on, do duoc loss 10%
+  [DAT ] Tay cam reset khi dang bay: drone khong tat motor, trang thai FLYING, ga 0.66
+
+7. RTL, pin yeu, lat, loi IMU, ngat khan cap (Hinh 3; TC-F03, F05, F06)
+  [DAT ] RTL tu 0.5 m: cham dat sau 1.2 s o 0.82 m/s, tu ve DISARMED
+  [DAT ] RTL tu 1.0 m: cham dat sau 1.7 s o 1.20 m/s, tu ve DISARMED
+  [DAT ] RTL tu 1.5 m: cham dat sau 2.0 s o 1.51 m/s, tu ve DISARMED
+  [DAT ] RTL khi luc day +20%: ga hover hoc duoc 0.59, tu 1.44 m len cao nhat 1.44 m, cham dat 1.54 m/s
+  [DAT ] RTL khi luc day -15%: ga hover hoc duoc 0.73, tu 0.50 m len cao nhat 0.50 m, cham dat 0.81 m/s
+  [DAT ] Bam RTL lan hai: huy ha canh, ve FLYING
+  [DAT ] Ngat khan cap khi dang bay: motor tat
+  [DAT ] Pin 3,48 V: chi canh bao, tay cam nhan duoc
+  [DAT ] Pin dao dong 3,45-3,55 V: canh bao khong nhap nhay
+  [DAT ] Pin sut 3,28 V trong 0,2 s: chua ha canh
+  [DAT ] Pin 3,28 V qua 2 s: bat buoc ha canh, day ga khong co tac dung
+  [DAT ] Lat > 60 do: tat motor sau 260 ms
+  [DAT ] Mat IMU: tat motor sau 40 ms (<= 100)
+  [DAT ] ARMED tren dat ma mat song: DISARMED
+  [DAT ] ARMED 10 s khong cat canh: tu khoa, tay cam dong bo theo
+
+8. Tay cam (Hinh 4)
+  [DAT ] Deadzone: lech +-80 LSB van gui 1500; ga DIRECT duoi cung = 1000
+  [DAT ] Hai dau can: dung 1000 va 2000
+  [DAT ] Nut doi lien tuc moi 20 ms: khong nhan nham lenh
+  [DAT ] Bao mat song sau 0,5 s, khong bao chi vi roi 1 goi
+  [DAT ] Canh bao pin tay cam 3,30 V
+
+==> 56 dat, 0 hong
+
+######## Lặp lại với ngưỡng failsafe tuần 12 ########
+
+1. Goi tin + CRC (Hinh 4, 7)
+  [DAT ] CRC-16/CCITT-FALSE chuan = 0x29B1
+  [DAT ] Goi lenh dong/mo dung, 14 byte
+  [DAT ] Loai 6328/6328 goi hong 1-2 bit
+  [DAT ] Loai goi dung CRC nhung sai dia chi cap
+  [DAT ] Telemetry dong/mo dung, 20 byte
+
+2. Uoc luong tu the (Hinh 5)
+  [DAT ] Goc tinh 0/+-10/+-20 do: sai so lon nhat 0.08 do (yeu cau <= 1,5)
+  [DAT ] Lac drone luc hieu chuan: tu choi va lam lai (3 lan)
+  [DAT ] Nghieng 20 do + xoay 120 do/s: sai so 0.32 do
+
+3. PID + bo tron luc (Hinh 6)
+  [DAT ] Roll phai: tang M1, M4 (ben trai)
+  [DAT ] Pitch tien: tang M3, M4 (phia sau)
+  [DAT ] Yaw phai: tang cap cheo M2, M4
+  [DAT ] Ga 100%: van giu du luc chinh roll (chenh 0.40)
+  [DAT ] Anti-windup: I bi kep o 0.10
+
+4. ARM/DISARM (Hinh 3, TC-F01)
+  [DAT ] Dang hieu chuan: BOOT, motor tat
+  [DAT ] Hieu chuan xong: DISARMED
+  [DAT ] ARM -> DISARM lap lai: 10/10
+  [DAT ] Giu san nut ARM khi bat nguon: DISARMED
+  [DAT ] Tu choi ARM khi ga 10%
+  [DAT ] Tu choi ARM khi ga 50%
+  [DAT ] Tu choi ARM khi nghieng 20 do
+  [DAT ] Tu choi ARM khi pin can
+  [DAT ] Tu choi ARM khi loi IMU
+  [DAT ] Tu choi ARM khi mat song
+
+5. Bay vong kin (Hinh 5 + 6 + 7, tren mo hinh vat ly)
+  [DAT ] Treo 10 s: FLYING, do cao 0.97 m, nghieng lon nhat 0.33 do (<= 5)
+  [DAT ] Day lech +-20 do: ve +-3 do sau 382 ms (<= 1000), vot lo 0.1 do (<= 6)
+  [DAT ] Gat roll phai 50%: nghieng 11.1 do, troi sang phai
+  [DAT ] Gat pitch tien 50%: chui 11.3 do, tien ve truoc
+  [DAT ] Gat yaw phai: xoay phai 24 do trong 0,5 s
+  [DAT ] Mo men nhieu 4 mN.m trong 10 s roi tat: lech toi da 7.5 / 7.8 do, ve +-5 do sau 780 ms (<= 2000)
+
+6. Failsafe RF (Hinh 3, 7; TC-F06, TC-NF07). Nguong dang dung: 300 / 1000 ms
+  [DAT ] Mat song hoan toan: dua ve 0 do -> ha canh -> khoa motor tren mat dat, 10/10
+  [DAT ] Thoi gian muc 1: 300-300 ms, muc 2: 1000-1000 ms (sai lech <= 50)
+  [DAT ] Co lai song: ve FLYING, ga 0.66, buoc nhay ga lon nhat 0.002
+  [DAT ] Song chap chon 2 goi/s: van vao FAILSAFE roi LAND
+  [DAT ] Nhan lien tuc goi hong CRC (15 goi): van tinh la mat song
+  [DAT ] Mat 10% goi: van bay on, do duoc loss 10%
+  [DAT ] Tay cam reset khi dang bay: drone khong tat motor, trang thai FLYING, ga 0.66
+
+7. RTL, pin yeu, lat, loi IMU, ngat khan cap (Hinh 3; TC-F03, F05, F06)
+  [DAT ] RTL tu 0.5 m: cham dat sau 1.2 s o 0.82 m/s, tu ve DISARMED
+  [DAT ] RTL tu 1.0 m: cham dat sau 1.7 s o 1.20 m/s, tu ve DISARMED
+  [DAT ] RTL tu 1.5 m: cham dat sau 2.0 s o 1.51 m/s, tu ve DISARMED
+  [DAT ] RTL khi luc day +20%: ga hover hoc duoc 0.59, tu 1.44 m len cao nhat 1.44 m, cham dat 1.54 m/s
+  [DAT ] RTL khi luc day -15%: ga hover hoc duoc 0.73, tu 0.50 m len cao nhat 0.50 m, cham dat 0.81 m/s
+  [DAT ] Bam RTL lan hai: huy ha canh, ve FLYING
+  [DAT ] Ngat khan cap khi dang bay: motor tat
+  [DAT ] Pin 3,48 V: chi canh bao, tay cam nhan duoc
+  [DAT ] Pin dao dong 3,45-3,55 V: canh bao khong nhap nhay
+  [DAT ] Pin sut 3,28 V trong 0,2 s: chua ha canh
+  [DAT ] Pin 3,28 V qua 2 s: bat buoc ha canh, day ga khong co tac dung
+  [DAT ] Lat > 60 do: tat motor sau 260 ms
+  [DAT ] Mat IMU: tat motor sau 40 ms (<= 100)
+  [DAT ] ARMED tren dat ma mat song: DISARMED
+  [DAT ] ARMED 10 s khong cat canh: tu khoa, tay cam dong bo theo
+
+8. Tay cam (Hinh 4)
+  [DAT ] Deadzone: lech +-80 LSB van gui 1500; ga DIRECT duoi cung = 1000
+  [DAT ] Hai dau can: dung 1000 va 2000
+  [DAT ] Nut doi lien tuc moi 20 ms: khong nhan nham lenh
+  [DAT ] Bao mat song sau 0,5 s, khong bao chi vi roi 1 goi
+  [DAT ] Canh bao pin tay cam 3,30 V
+
+==> 56 dat, 0 hong
